@@ -3,27 +3,20 @@ hide:
   - toc
 ---
 
-# Nuke2: An Animated Smoke Effect
+# Nuke2 Showcase
 
 Nuke2 is an MME effect with a central core and several smoke passes that draw many copies of the same mesh. In this example, you'll import the accessory and its effect, animate its opacity, edit a smoke pass and compare the settings that affect playback speed.
-
-## What you need
-
-- Blender 5.3.0 or newer and either the combined NineSync extension or the standalone FX Importer. Install mmd_tools if you also plan to sync a PMM.
-- A copy of Nuke2 from its author's official distribution. Follow the author's terms and keep the original folder layout so FX can find the `.fx` and its textures. For automatic pairing, the `.x` and `.fx` files need the same base name and must be in the same folder.
 
 ## 1. Import the accessory with its effect
 
 1. In the 3D Viewport, choose **File > Import > MMD Accessory (.x)**. You can also press **N** to open the sidebar and choose **NineSync > NineSync: Accessories (.x) > Import Accessory (.x)**.
-2. Select the Nuke2 `.x` file and check the import options.
-    - **Scale** defaults to 0.08 or uses the shared mmd_tools scale.
-    - Leave **MME Effect** on to build the effect as you import.
-    - Leave **Effect File** empty to use the matching `.fx`. Choose the file yourself if it has a different name.
-3. Import the accessory. The first import took 11 to 16 seconds in the benchmark sessions below. Later imports of the same effect reuse cached results.
+2. Select the Nuke2 `.x` file and import.
+    - Leave **MME Effect** on.
+
+The first import will take some time. Later imports of the same effect reuse cached results.
 
 <div class="ns-media"><strong>Screenshot</strong><span>The MMD Accessory (.x) import dialog with Scale, MME Effect and Effect File.</span></div>
 
-If FX shows a warning, check the list of missing files. See [Troubleshooting](../manual/fx/import.md#troubleshooting).
 
 ## 2. Inspect the passes
 
@@ -66,12 +59,5 @@ In **Pass Details**, turn on **Enable Geometry Node Editing** to see your edits 
 
 ## 5. Speed: Transparency Order, density and baking
 
-- **Transparency Order** controls how FX sorts the smoke meshes. **Blender Sorted** is the fastest option and can make the smoke look lighter in EEVEE. See [the available levels](../manual/fx/geometry-nodes/index.md#the-settings-panel).
+- **Transparency Order** controls how FX sorts the smoke meshes. **Blender Sorted** is the fastest option and can make the smoke look lighter in EEVEE. See [the available levels](../manual/fx/geometry-nodes/index.md#settings).
 - **Effect Density** in **Settings** controls how many copies the pass draws. Keep it at 1 to match MMD's density, or lower it for smoother scrubbing.
-- **Scene Bake** stores the evaluated passes for faster playback. Under **Store**, choose **Packed in .blend** (the default) or **Disk**. Disk bakes use **Bake Folder**, which defaults to `//mme_bake/` beside the project. Enable **Folder per Pass** if you want a separate folder for each pass.
-
-Turn on **Share Bakes** to let projects reuse matching disk bakes from the add-on's cache, up to **Shared Bake Limit (MB)**. Click **Bake Changed** to bake new or changed passes.
-
-## 6. Save and reopen
-
-Save the `.blend` and keep the Nuke2 folder in the same place relative to it. Packed bakes travel with the `.blend` file. If you baked to disk, keep the bake folder with the project. See [Moving a project](../manual/fx/import.md#moving-a-project-stored-file-paths).

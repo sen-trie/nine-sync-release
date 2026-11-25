@@ -1,6 +1,6 @@
 # Baking a Remap
 
-`retarget` in `sync/rigify.py` evaluates the rig at selected frames and records the resulting control transforms as linear keys. The pose calculation itself is described in [How Rigify Remap Works](index.md#the-transfer).
+`retarget` in `sync/rigify.py` evaluates the rig at selected frames and records the resulting control transforms as linear keys.
 
 ## Which frames are baked
 

@@ -1,7 +1,6 @@
 # Generated Attributes
 
-FX's Geometry Nodes passes pass information between nodes as **named attributes**. You can read them with a **Named Attribute** node, or select and transform geometry with them, in one of the [stage frames or the particle stages](../how-it-works/geometry-nodes-translation.md#the-pass-wrapper-and-the-pass-group) of a pass, or anywhere else in a pass group you edit. Which attributes exist depends on **where** in the pass you are, on **which domain** (point, instance) and on **which branch** the pass takes. This page is the reference; the names are defined in `common/constants.py` and `nodes/names.py`.
-
+FX's Geometry Nodes passes pass information between nodes as **named attributes**. You can read them with a **Named Attribute** node, or select and transform geometry with them, in one of the [stage frames or the particle stages](../how-it-works/geometry-nodes-translation.md#the-pass-wrapper-and-the-pass-group) of a pass, or anywhere else in a pass group you edit.
 ## By stage, domain and branch
 
 ### Source mesh fields
@@ -59,13 +58,11 @@ These are written on the **instanced branch** only, and are read by the *instanc
 | **Edit Final Geometry** frame | the finished pass geometry: what the Bake node will store |
 | After the **Bake** node | only what the material needs: `mmeV_*` (realized branch) and the source index and loop instance. The source fields are dropped to save memory |
 
-Python-backend passes write `mme_src`, `mme_inst`, `mme_cull`, loop and varying values into the mesh instead of computing them in nodes, so they are readable there too. A Python pass has no stage frames.
+Python-backend passes write `mme_src`, `mme_inst`, `mme_cull`, loop and varying values into the mesh instead of computing them in nodes, so they are readable there too.
 
 ## Using them
 
-- **Select** geometry by reading an attribute into a selection, for example *Named Attribute* (`mme_inst`) → *Compare* → *Delete Geometry*, to hide one strip of a looped effect. Do it in **Edit Final Geometry** (point domain) or on the points in **Edit Particle Points**, depending on whether you want to remove vertices or whole copies.
-- **Transform** per vertex or per instance by feeding an attribute into *Set Position*, or into *Instance on Points* rotation or scale fields.
-- **Do not rename or remove** `mmeV_*`, `mmeL_*` or `mmeA_*`; the materials read them by name, and a missing varying reads as 0.
+- Select geometry by reading an attribute into a selection, for example *Named Attribute* (`mme_inst`) → *Compare* → *Delete Geometry*, to hide one strip of a looped effect. Do it in **Edit Final Geometry** (point domain) or on the points in **Edit Particle Points**, depending on whether you want to remove vertices or whole copies.
+- Transform per vertex or per instance by feeding an attribute into *Set Position*, or into *Instance on Points* rotation or scale fields.
+- **Do not rename or remove** `mmeV_*`, `mmeL_*` or `mmeA_*`; the materials read them by name.
 - Attributes that are removed after realising are not available on realised geometry. Use a stage that comes *before* the removal, and use only attributes the **branch you chose** has: a custom shader that reads `mmeV_*` works on the realized branch, but on an instanced pass the same value is rebuilt from `mmeA_*` inside the instanced material and is not stored as `mmeV_*` on the geometry.
-
-The examples [Custom Geometry Nodes with Instances](../../../examples/custom-instances.md) and [Custom Shaders with Noise and Voronoi](../../../examples/custom-shaders.md) use these attributes in practice.

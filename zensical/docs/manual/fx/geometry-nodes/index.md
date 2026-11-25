@@ -1,11 +1,8 @@
 # Geometry Nodes Setup
 
-The **vertex shader** of an MME effect decides where every vertex of the accessory ends up (spread, wobble, billboard,
-trail…). FX compiles that shader into **Geometry Nodes** so effects move, deform and render in Blender without running Python on every frame.
+The **vertex shader** of an MME effect decides where every vertex of the accessory ends up (spread, wobble, billboard, trail…). FX compiles that shader into **Geometry Nodes** so effects move, deform and render in Blender without running Python on every frame.
 
-If you have never opened Geometry Nodes, it is a system that lets you procedurally generate and animate 3D geometry.
-
-## The settings panel
+## Settings
 
 These options are in the **Settings** sub-panel of the **NineSync: FX Importer** panel. Some are shown only for the backend they apply to.
 

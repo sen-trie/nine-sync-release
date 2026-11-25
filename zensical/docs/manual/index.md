@@ -5,7 +5,7 @@ hide:
 
 # Manual
 
-This manual can be read as needed, in any order. It documents usage, settings and limitations. Each feature also has an optional **"How X Works"** section at its end, which explains the deeper design decisions and its trade-offs for readers who want to know.
+This manual can be read as needed, in any order. Each feature has an optional **"How X Works"** section at its end, which explains the deeper design decisions and its trade-offs.
 
 ## How the parts fit together
 
@@ -20,7 +20,6 @@ Core reads the PMM and hands the motion to mmd_tools. FX builds the accessories 
 ## (Core) PMM Bridge
 
 - [PMM Create](core/pmm-create/index.md): write an MMD project from your Blender scene.
-    - [Compatibility Matrix](core/pmm-create/compatibility.md)
 - [PMM Sync](core/pmm-sync/index.md): bring a `.pmm` into Blender and keep it up to date.
     - [PMM Reading and Writing](core/pmm-sync/reading-and-writing.md)
     - [Synchronization](core/pmm-sync/synchronization.md)

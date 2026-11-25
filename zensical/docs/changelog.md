@@ -3,10 +3,49 @@
 # Changelog
 <div class="cl-filter" id="cl-filter"></div>
 
+## FX 0.8 {.cl-h data-comp="fx"}
+
+**Features**
+
+- Material diffuse alpha now follows accessory Tr, so keying Tr plays effects such as HitEffect.
+- View-dependent beams such as BeamMagnum_Thunder retain faces that become visible from the side.
+- Effect Info now warns when a pass samples data that only MMD renders, such as GPGPU particle state, mirror and water captures, or scene copies. Those effects import but cannot look like they do in MMD.
+- Developer tool: `python -m tools.mme` inspects an unpacked MME package and predicts how much of it converts.
+
+**Fixes**
+
+- Fixed effect textures named with a leading backslash (for example `\mask.png`) not being found next to the effect.
+
 ## Bundled 0.3 {.cl-h data-comp="bundle"}
 
 - The UI of the combined extension is now translatable.
 - Added Developer Guide, a translation glossary, a Translation issue template and catalog checks to support contributors.
+
+## FX 0.7.3 {.cl-h data-comp="fx"}
+
+**Fixes**
+
+- Fixed edited pass materials losing their nodes on the later rebuild.
+- Fixed the same accessory imported into two scenes sharing materials and node groups.
+
+## FX 0.7.2 {.cl-h data-comp="fx"}
+
+**Fixes**
+
+- Fixed rebuilds throwing away GN edits inside effect passes.
+
+## Core 0.9.3 {.cl-h data-comp="core"}
+
+**Fixes**
+
+- Fixed bones staying in the rest pose on models whose PMX repeats bone names (such as rigs built with NEO).
+- Fixed heads, eyes and twist bones flipping round on models with partial rotation grants.
+
+## Core 0.9.2 {.cl-h data-comp="core"}
+
+**Features**
+
+- Added One-Click Setup. Syncing PMM's automatically imports the PMM's models and links them.
 
 ## Core 0.9.1 {.cl-h data-comp="core"}
 

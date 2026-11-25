@@ -13,8 +13,6 @@ During a sync, Core reads the PMM and passes the accessory information to FX. FX
 
 FX chooses each accessory's effect by the rules in [Which `.fx` file is used](../../fx/import.md#which-fx-file-is-used). The `.emm` can also assign effects to individual material subsets.
 
-## Matching accessories
-
 MME and the PMM can list accessories in different orders, so FX matches them by path. It also accounts for repeated accessories and can fall back to the file name when there is only one possible match.
 
 ## Cleaning up

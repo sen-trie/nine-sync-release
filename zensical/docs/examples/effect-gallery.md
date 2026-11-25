@@ -19,6 +19,5 @@ Beamman's lightning effect uses line, flash, wave and particle passes. Adjust `M
 <figure class="ns-compare" data-label-a="Initial Blender Import" data-label-b="Adjusted Blender Result" data-ratio="16/9">
 </figure>
 
-## Adding an entry
-
-Give each effect its own heading and add its creator and a one-sentence description. Put two `<img>` elements inside the comparison, one for each side. Use images of the same size and aspect ratio.
+<!-- ## Adding an entry
+Give each effect its own heading and add its creator and a one-sentence description. Put two `<img>` elements inside the comparison, one for each side. Use images of the same size and aspect ratio. -->

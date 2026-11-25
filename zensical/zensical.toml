@@ -25,7 +25,6 @@ nav = [
     "manual/index.md",
     { "PMM Create" = [
       "manual/core/pmm-create/index.md",
-      { "Compatibility Matrix" = "manual/core/pmm-create/compatibility.md" },
     ] },
     { "PMM Sync" = [
       "manual/core/pmm-sync/index.md",
@@ -69,12 +68,12 @@ nav = [
     { "Examples" = [
       "examples/index.md",
       { "MMD and Blender Collaboration" = "examples/collaboration.md" },
+      { "Preparing a Blender Scene for Export to MMD" = "examples/export-to-mmd.md" },
+      { "Setting Up Rigify and Importing VMD Motion" = "examples/rigify-vmd.md" },
+      { "Effect Compatibility Gallery" = "examples/effect-gallery.md" },
+      { "Nuke2 Showcase" = "examples/nuke2.md" },
       { "Custom Geometry Nodes with Instances" = "examples/custom-instances.md" },
       { "Custom Shaders with Noise and Voronoi" = "examples/custom-shaders.md" },
-      { "Setting Up Rigify and Importing VMD Motion" = "examples/rigify-vmd.md" },
-      { "Preparing a Blender Scene for Export to MMD" = "examples/export-to-mmd.md" },
-      { "Nuke2: An Animated Smoke Effect" = "examples/nuke2.md" },
-      { "Effect Compatibility Gallery" = "examples/effect-gallery.md" },
     ] },
   ] },
   { "Common Issues" = "issues.md" },

@@ -1,18 +1,19 @@
 # How Rigify Remap Works
 
-Rigify Remap samples the evaluated pose of an MMD model and bakes that motion onto Rigify controls, in an action of its own. Setup and controls are described in [Rigify Remap](../index.md).
+Rigify Remap samples the evaluated pose of an MMD model and bakes that motion onto Rigify controls, in an action of its own.
 
 The implementation is in [`sync/rigify.py`](https://github.com/sen-trie/nine-sync-core/blob/master/sync/rigify.py), and the default mappings are in [`common/rigify_map.py`](https://github.com/sen-trie/nine-sync-core/blob/master/common/rigify_map.py).
 
 ## Why the integration mode matters
 
-A rig converted with MMD Tools Append contains both the MMD bones and the Rigify hierarchy, and the conversion can bind them in two directions. In **MMD Compatibility Focused** mode the Rigify controls carry the MMD bone names, so the ordinary PMM import keys those controls directly. In **Rigify Operability Focused** mode the MMD bones follow Rigify's deform bones instead. For this mode the remap evaluates the MMD motion with the rig unbound and then transfers the resulting pose to the controls.
+A rig converted with MMD Tools Append contains both the MMD bones and the Rigify hierarchy, and the conversion can bind them in two directions. 
+
+- In **MMD Compatibility Focused** mode the Rigify controls carry the MMD bone names, so the ordinary PMM import keys those controls directly. 
+- In **Rigify Operability Focused** mode the MMD bones follow Rigify's deform bones instead. For this mode the remap evaluates the MMD motion with the rig unbound and then transfers the resulting pose to the controls.
 
 ## Detecting the integration mode
 
 `is_converted_rig` recognizes a converted rig by `rig_id` on the armature data and `mmd_append_bind_mmd_rigify` on the `torso` pose bone. `is_mmd_focused_rig` then looks at the bone with the MMD name 上半身. If that bone has a constraint targeting a `DEF-` or `ORG-` bone, the rig is Rigify Operability Focused; otherwise it is MMD Compatibility Focused.
-
-The detection only sets the default of **Remap**. An explicit choice, and any edits to the mapping, are saved on the model's row. `rigify_signature` adds the version of the mapping table, the mapping edits and the remap setting to the motion hash, so changing any of them triggers a remap on the next sync. The limb switches are checked separately, when [an earlier bake is reused](baking.md#reusing-an-earlier-bake).
 
 ## The transfer
 

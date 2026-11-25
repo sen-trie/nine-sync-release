@@ -1,7 +1,6 @@
 # Getting Started
 
-Imports MMD `.x` accessories and, where supported, builds their MME `.fx` effects in Blender. You can import one file
-directly, or let a PMM sync bring in every accessory the project uses.
+FX imports MMD `.x` accessories and, where supported, builds their MME `.fx` effects in Blender.
 
 ## Before you start
 
@@ -40,15 +39,14 @@ to accessories is explained in [Accessories and effects in a PMM sync](../core/p
 
 ### Moving a project: stored file paths
 
-When FX picks a `.fx` or `.x` itself, the path is stored **relative to the saved `.blend`** (`//...`), so a project folder that is moved or copied as a whole keeps working. A path is stored as absolute when the `.blend` is not saved yet, when the file is on another drive, or when you chose the effect by hand with **Effect File**. Save the project before importing if you want portable paths.
+When FX picks a `.fx` or `.x` itself, the path is stored **relative to the saved `.blend`**. A path is stored as absolute when the `.blend` is not saved yet, when the file is on another drive, or when you chose the effect by hand with **Effect File**. Save the project before importing if you want portable paths.
 
 If a recorded file is missing later (a moved folder, an unmounted drive):
 
-- Opening the project shows a warning; the existing passes and bakes stay as they are.
 - **Rebuild** reports "Not rebuilt, ..." and leaves the working passes alone. **Bake** reports "Not baked, ...". Clearing a bake still works.
 - Restore the folder, or point **Effect File** (and **Accessory Folder** for a PMM sync) at the new location, then rebuild.
 
-## Options explained
+## Settings
 
 | Option                         | Where                      | What it does                                                                                | Applies              |
 | ------------------------------ | -------------------------- | ------------------------------------------------------------------------------------------- | -------------------- |
@@ -71,5 +69,4 @@ proves are empty at Tr = 0 are switched off then.
 ## Troubleshooting
 
 - **Effect not applied:** check **Accessory Directory** for a note, and the **Effect File** path.
-- **Files missing after moving a project:** see [Moving a project](#moving-a-project-stored-file-paths).
 - **Project made with an older FX:** use **Rebuild Changed Effects** to update its effects.

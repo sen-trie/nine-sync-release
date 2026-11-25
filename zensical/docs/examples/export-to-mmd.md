@@ -10,7 +10,7 @@ Before you export, check that MMD can load your models and that the scene uses t
 ## Checklist
 
 1. Import the models with mmd_tools and keep their PMX files at the paths shown in the exporter. MMD uses those files to load the models.
-2. If you animated a model's root empty, use [**Bake Root Motion**](../manual/core/pmm-create/index.md#options-explained) to transfer that motion to its bones.
+2. If you animated a model's root empty, use [**Bake Root Motion**](../manual/core/pmm-create/index.md#settings) to transfer that motion to its bones.
 3. If you want to export a camera, use **Spawn MMD Camera** and animate that rig.
 4. Select the meshes you want as props and click **Add Selected Meshes**. Each exports as a text `.x` file with one colour per material and no textures.
 5. Key the poses and changes you want in MMD. To hide a model, key the visibility of all its meshes.
@@ -25,6 +25,6 @@ Before you export, check that MMD can load your models and that the scene uses t
 
 ## What to check in MMD
 
-Play the project and check the bone and morph animation, camera, visibility and props. See the [Compatibility Matrix](../manual/core/pmm-create/compatibility.md) for what to expect.
+Play the project and check the bone and morph animation, camera, visibility and props.
 
 If the Blender scene came from a PMM with an outside-parent binding, the export carries over the resulting bone motion. Recreate the binding in MMD if you need it there.

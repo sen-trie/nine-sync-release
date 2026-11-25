@@ -1,8 +1,6 @@
 # FX Import
 
-**FX Importer** brings MMD accessories (`.x`) into Blender and turns the MME effects (`.fx`) attached to them into
-real Blender data: Geometry Nodes for the part of an effect that moves vertices, and Shader Nodes for the part that
-colours pixels. Users can look at the generated nodes, change the exposed values as well as bake the result.
+**FX Importer** brings MMD accessories (`.x`) into Blender and turns the MME effects (`.fx`) attached to them into Blender data: Geometry Nodes for the part of an effect that moves vertices, and Shader Nodes for the part that colours pixels.
 
 ## What you get
 

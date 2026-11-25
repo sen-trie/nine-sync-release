@@ -5,39 +5,39 @@ hide:
 
 # MMD and Blender Collaboration
 
-Start with a project in MMD, bring it into Blender for lighting and rendering, then sync new animation as the MMD animator makes changes.
+This example shows how two animators can collaborate on the same project, one working in MMD and the other in Blender.
 
 <div class="arch-figure workflow-figure" markdown="1" tabindex="0" role="region" aria-label="Workflow diagram">
 
-![MMD and Blender workflow: blocking in Blender is exported to MMD with NineSync Core, animated in MMD, then synced back into Blender NLA layers before lighting and rendering.](../assets/images/workflow.svg){ .no-lightbox }
+![The storyboard guides the initial blocking in Blender. NineSync Core exports that blocking to MMD so both animators can work in parallel. The MMD animation syncs back into Blender, where it joins the existing NLA strips before lighting, rendering and compositing.](../assets/images/workflow.svg){ .no-lightbox }
 
 </div>
 
-## What you need
+## 1. Block out the scene in Blender
 
-- NineSync with Core and FX, plus mmd_tools. See [Installation](../installation.md).
-- An MMD project (`.pmm`) and the PMX models and accessories it uses. Keep those files in their original folders.
+Use the storyboard to set the initial character poses, place location markers and reference meshes, and sketch out the camera moves.
 
-## 1. Bring the project into Blender
+## 2. Send the blocking to MMD
 
-1. Open the **NineSync** tab and select the project under **Source PMM**.
-2. Set a **Target** for each model you want to sync. If a model isn't in the Blender scene yet, import its PMX with mmd_tools.
-3. Choose your sync options and click **Sync Now**. See [PMM Sync](../manual/core/pmm-sync/index.md).
+Use NineSync Core’s **PMM Create** to [export the blocked scene to MMD](export-to-mmd.md). Turn on **Link to Syncer** before exporting to set the exported PMM as the **Source PMM** and map its models to the Blender scene. Send the project to the MMD animator.
+
+## 3. Animate in parallel
+
+The MMD animator opens the exported PMM, animates their part and saves the updated project. Meanwhile, the Blender animator continues in the original scene and keeps their animation on separate NLA tracks. They can also [animate with Rigify controls](rigify-vmd.md).
+
+## 4. Sync the MMD animation and layer it in Blender
+
+1. In the **NineSync** tab, check that **Source PMM** points to the updated project and that each model has the right **Target**. If a model is missing from the Blender scene, import its PMX with mmd_tools.
+2. Choose your sync settings and click **Sync Now**. See [PMM Sync](../manual/core/pmm-sync/index.md).
 
 <div class="ns-media"><strong>Screenshot</strong><span>The NineSync panel after the first sync.</span></div>
 
-NineSync puts the imported motion in a **Motion** clip on its own NLA track.
+NineSync puts the imported motion and morphs in separate NLA clips. Layer your Blender animation on higher tracks so your existing strips stay intact when you sync again. You can also sync camera animation and global lighting. With NineSync FX installed, static `.x` accessories and some MMEffects can follow.
 
-## 2. Work in Blender
-
-Set up the lighting, materials and render, add objects, or [animate with Rigify controls](rigify-vmd.md). Put any extra animation on your own NLA tracks above the synced clips so a later sync can update the imported keys independently.
-
-## 3. Take MMD changes into Blender
-
-When the MMD animator saves an updated PMM, click **Preview** to see what will change, then click **Sync Now**. NineSync updates the parts that changed and can also update models attached to a changed model. See [Checking for changes](../manual/core/pmm-sync/synchronization.md#checking-for-changes).
+For later revisions, click **Preview** to check what changed in the PMM, then click **Sync Now** to apply the updates. See [Checking for changes](../manual/core/pmm-sync/synchronization.md#checking-for-changes).
 
 If you edited an imported clip directly, check [What happens to your edits](../manual/core/pmm-sync/synchronization.md#what-happens-to-your-edits) before syncing.
 
-## 4. Send Blender work back to MMD
+## 5. Finish the shot in Blender
 
-Use **PMM Create** to [export the scene to MMD](export-to-mmd.md). Keep the Blender scene for work that only Blender can store. See the [Compatibility Matrix](../manual/core/pmm-create/compatibility.md) for what carries over.
+Once the Blender and MMD animation are layered together, finish the lighting and materials, render the shot and composite it in Blender.

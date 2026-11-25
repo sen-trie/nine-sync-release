@@ -1,12 +1,10 @@
 # Culling and Geometry Optimization
 
-Many MME accessories are built far larger than what they ever show. Beamman's Thunder lv2, the effect used throughout this manual, has meshes of 20,000 to 30,000 faces per pass, copied 28 or 64 times, to draw a few bolts of lightning. Building all of it would produce tens of millions of vertices.
+Many MME accessories are built far larger than what they ever show. Beamman's Thunder lv2 has meshes of 20,000 to 30,000 faces per pass, copied 28 or 64 times, to draw a few bolts of lightning. Building all of it would produce tens of millions of vertices.
 
-So **before** FX builds any node, it probes each pass and removes the geometry that is never needed in the states it samples. This page explains how that is decided, what it costs, and when the result can be trusted.
+In MMD, MME can reuse the same source mesh for each draw and run the vertex shader on the GPU. FX translates that shader into Blender's Geometry Nodes. When the shader deforms each copy differently, FX may have to expand the copies into actual mesh geometry. That means storing and processing separate vertices, faces and attributes for each copy, even for faces that end up offscreen or transparent.
 
-<!-- prettier-ignore -->
-!!! info "Order matters"
-    Culling runs _before_ the Geometry Nodes tree is generated ([the pipeline](index.md#the-pipeline)). The nodes you see in Blender operate on the mesh that is already reduced; culling is not a node you can toggle.
+So before FX builds any node, it probes each pass and removes the geometry that is never needed in the states it samples. This page explains how that is decided, what it costs, and when the result can be trusted.
 
 ## The stages
 
@@ -26,14 +24,6 @@ flowchart LR
 | **Face decisions** | Keep only faces that touch a kept vertex (and an open one, when there are gates), then add a margin | `mme_keep_faces`, `mme_grow_faces` | no evaluation; works on the masks above |
 | **Strip simplification** | Merge rows of ribbons and rings that the shader could recreate by interpolation | `mme_simplify_strip` | exact sample replay and stored row choices ([below](#how-the-analysis-is-evaluated)) |
 | **Empty at Tr = 0** | Can the pass be switched off completely when opacity is 0? | `mme_empty_at_zero_tr` | the proof is read back from the disk cache |
-
-Two later optimizations are **not** culling rules and are described elsewhere: the [per-particle shader stage and the transparency order](geometry-nodes-translation.md#loops-and-instances) change *how* the kept geometry is evaluated, not which geometry is kept.
-
-The build log reports the result for each pass in one line:
-
-```text
-effect pass <label>: <kept> of <before> faces kept (<n> never drawn, <n> always transparent via <semantic>.<component>, <n> merged along strips) in <t>s (alpha gates …, pre-cull …, strips …)
-```
 
 ### Alpha gates
 
@@ -120,7 +110,7 @@ A pass that is empty at _every_ state is removed entirely and remembered, so a l
 <!-- prettier-ignore -->
 | Setting | Effect on culling |
 |---|---|
-| **Effect Density** | Scales the loop count, so fewer loop copies are analysed and built. It *does* change what you see (fewer copies). See [Geometry Nodes Setup](../geometry-nodes/index.md#the-settings-panel) |
+| **Effect Density** | Scales the loop count, so fewer loop copies are analysed and built. It *does* change what you see (fewer copies). See [Geometry Nodes Setup](../geometry-nodes/index.md#settings) |
 | **Build Memory** | Low / Balanced / High (`MME_MEMORY_BUDGETS` in `common/constants.py`). It bounds the vertices per shader batch, the scoring block, whether large strip buffers are file-backed, and the in-memory strip sample cache. **Every budget gives the same result**; only speed and peak RAM differ. |
 
 <!-- prettier-ignore -->

@@ -25,8 +25,7 @@ flowchart TB
 
 ## The build cache
 
-**Where.** A folder named `cache` beside your node library (the user folder of the add-on), or the folder you choose in
-the add-on preferences (**Cache Folder**). Standalone FX and the bundled add-on can share one folder ([Add-on Preferences](../geometry-nodes/index.md#add-on-preferences)); their keys are compatible. Without a user folder, the system temp folder (`ninesync_cache`) is used. That temp folder is also where older versions kept the cache, and **Clear Effect Caches** empties it too.
+A folder named `cache` beside your node library (the user folder of the add-on), or the folder you choose in the add-on preferences (**Cache Folder**). Standalone FX and the bundled add-on can share one folder ([Add-on Preferences](../geometry-nodes/index.md#add-on-preferences)).
 
 | File                          | Contents                                                                                  | Used for                                 |
 | ----------------------------- | ----------------------------------------------------------------------------------------- | ---------------------------------------- |
@@ -36,12 +35,11 @@ the add-on preferences (**Cache Folder**). Standalone FX and the bundled add-on 
 | `gates_<md5>.json`            | the result of the [alpha-gate search](culling.md#alpha-gates) for a pass                  | skipping the gate search                 |
 | `empty_<md5>.json`            | the result of the [empty-at-Tr=0 probe](culling.md#empty-at-tr-0) for a pass              | skipping the Tr = 0 probe                |
 
-**What it is for.** Pre-cull can dominate the first build, so its results are cached for subsequent builds. The [measured run](culling.md#a-real-run-beammans-thunder-lv2) illustrates the geometry being analysed.
+Pre-cull can dominate the first build, so its results are cached for subsequent builds. The [measured run](culling.md#a-real-run-beammans-thunder-lv2) illustrates the geometry being analysed.
 
 ### How keys are built
 
-Keys are MD5 hashes of the _content_ that determines the result, so a file renamed or copied elsewhere hits the same
-entry:
+Keys are MD5 hashes of the _content_ that determines the result, so a file renamed or copied elsewhere hits the same entry:
 
 - **`.x` file:** `md5(content digest of the .x | MME_CORE_VERSION)`.
 - **Pre-cull file:** `md5` over `MME_PRECULL_VERSION`, the Blender version, the digests of the `.fx` files, the digest of
@@ -53,12 +51,6 @@ entry:
 - **Alpha gates and the Tr = 0 proof** (`gates_*`, `empty_*`): `md5` over `MME_GATE_VERSION`, the Blender and numpy versions, the digests of the `.fx` files, `.x` and textures, the pass identity, the vertex-shader output layout, the opacity globals, the instance count, the probe constants and the probe state's exact bits (the Tr = 0 proof also holds a digest of the pass's source vertices and the density).
 
 **Versioning and invalidation.** Each kind carries a version in its key, so changing the algorithm changes the key and old entries are simply never read again (and are removed by the size limit in time): `MME_CORE_VERSION` for the `.x` data, `MME_PRECULL_VERSION`, `MME_STRIP_CACHE_VERSION` and `MME_GATE_VERSION`. A cache file that cannot be read is treated as missing. Entries are never edited in place; a changed input makes a new key.
-
-<!-- prettier-ignore -->
-!!! example "Measured: a renamed copy"
-    Beamman's Thunder was built cold (49.8 s), built again (3.4 s), then copied to another folder under a new name and built
-    again: **3.5 s**, with the log line `57 of 57 visibility states known` and an unchanged number of cache files. The
-    cache did not care about the name or the folder.
 
 ### Size and eviction
 

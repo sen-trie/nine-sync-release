@@ -1,10 +1,10 @@
 # FX Architecture
 
-MME effects describe rendering in HLSL for the GPU, while Blender represents geometry and shading with two separate node systems. FX has to translate the one into the other, keep the effect's inputs editable, and rebuild an effect repeatedly without discarding work that has not changed. This page describes the pipeline that results; the pages after it explain its stages and their limits. Where FX sits among the other components is shown in [How the parts fit together](../../index.md#how-the-parts-fit-together).
+MME effects describe rendering in HLSL for the GPU, while Blender represents geometry and shading with two separate node systems. FX aims to translate the one into the other, with the goal of keeping the effect's inputs editable, and rebuild an effect repeatedly without discarding work that has not changed.
 
-## What MME effects are, in Blender terms
+## What are MME effects?
 
-An MME effect is a Direct3D 9 effect file: HLSL source that declares global variables, functions, texture samplers and *techniques*. A technique is a sequence of *passes*, and each pass binds a vertex shader, a pixel shader and render states such as the blend mode and culling. Globals carry *semantics* and *annotations* that tell MME what to put into them, such as `WORLDVIEWPROJECTION` for the transformation matrix or `TIME` for the elapsed time. The table maps each of these onto what FX makes of it.
+An MME effect is a Direct3D 9 effect file, written in HLSL, that declares global variables, functions, texture samplers and *techniques*. A technique is a sequence of *passes*, and each pass binds a vertex shader, a pixel shader and render states such as the blend mode and culling. Globals carry *semantics* and *annotations* that tell MME what to put into them, such as `WORLDVIEWPROJECTION` for the transformation matrix or `TIME` for the elapsed time. The table maps each of these onto what FX makes of it.
 
 <!-- prettier-ignore -->
 | In the `.fx` | What it is | What FX makes of it |
@@ -29,21 +29,23 @@ flowchart LR
     classDef out fill:#6B7280,stroke:#3E4450,color:#FFFFFF
 ```
 
-FX parses the source files, plans the draws and works out each draw's dependency signatures *before* it builds anything. Only a changed or new pass goes on to sampled analysis, which probes the shader and reduces the source geometry before any node is generated. This order limits how much geometry reaches the later stages; [Culling and Geometry Optimization](culling.md) explains the sampling and where it can be wrong.
+FX parses the source files, plans the draws and works out each draw's dependency signatures *before* building anything. Only a changed or new pass goes on to sampled analysis, which probes the shader and reduces the source geometry before any node is generated. This order limits how much geometry reaches the later stages.
 
 The front end has four stages. A preprocessor expands `#define` macros with arguments, `#if` blocks and `#include` files, reading UTF-16, UTF-8 or CP932 source. A recursive-descent parser builds a syntax tree. Technique planning picks, for each material subset, the first technique whose `MMDPass` is `object` and then `object_ss`, the passes MMD uses to draw an object, and turns the technique's script into a list of draws with their loops. Finally every global is classified by its source: camera, light or object matrices, positions and directions, material colours, time, viewport size, controller values, built-in flags, or a user parameter that FX exposes as a slider.
 
-The three ways of evaluating a pass are separate. A **Geometry Nodes** pass is evaluated by Blender from its node tree. A **Python** pass has its mesh recomputed by the frame handler, and always when rendering. A **baked** pass reads stored frames, and neither the generated part of its tree nor the handler runs for it.
+There are three ways of evaluating a pass:
+
+- A **Geometry Nodes** pass is evaluated by Blender from its node tree. 
+- A **Python** pass has its mesh recomputed by the frame handler, and always when rendering. 
+- A **baked** pass reads stored frames, and neither the generated part of its tree nor the handler runs for it.
 
 The build is coordinated by `mme_build_effect` in `runtime/build_effect.py`, and each pass is handled by `mme_build_pass` in `runtime/build_pass.py`. Parse and probe results may be reused through the [build cache](cache.md#the-build-cache).
 
 A **binary** `.x` is read as plain geometry for accessories and stays outside the effect path. The text reader is tuned for large meshes: its tokenizer groups runs of numbers into one block, and its parser takes each block in one step, producing the same parse tree as reading the numbers one by one.
 
-A measured build of Beamman's Thunder lv2 illustrates the pipeline. Draw planning produced five draws, and four of them kept geometry after reduction. [Culling and Geometry Optimization](culling.md#a-real-run-beammans-thunder-lv2) examines the reduction, and [MME Translation to Geometry Nodes](geometry-nodes-translation.md#a-real-generated-graph) the resulting Line pass.
+## FxExec
 
-## One interpreter, three backends
-
-FX does not compile HLSL into another language. It interprets the syntax tree once, symbolically, with an interpreter (`FxExec`) that delegates its arithmetic to a *backend*. Every value is split into scalars, a `float4` into four and a `float4x4` into sixteen, so that a backend needs only operations on single numbers and a few vector and matrix shortcuts.
+FX does not compile HLSL into another language. It interprets the syntax tree symbolically, with an interpreter (`FxExec`) that delegates its arithmetic to a *backend*. Every value is split into scalars, a `float4` into four and a `float4x4` into sixteen, so that the backend needs only operations on single numbers and a few vector and matrix shortcuts.
 
 ```mermaid
 flowchart LR
@@ -53,7 +55,8 @@ flowchart LR
     classDef fx fill:#FFAB5C,stroke:#E86A00,color:#3D1C00
 ```
 
-The **numpy backend** computes real values for all vertices at once. It is the reference implementation, the runtime of a Python pass, and the evaluator on which the [reduction analyses](culling.md) run. The **shader-node backend** emits nodes into a material group and the **Geometry Nodes backend** into a node tree; on these two a scalar is either a constant or a node socket. Constants are folded when the effect is built, identical subexpressions are emitted once, and identities such as $x + 0$ and $x \cdot 1$ produce no node. How each HLSL construct becomes a node is described in [MME Translation to Geometry Nodes](geometry-nodes-translation.md#how-an-mme-vertex-shader-becomes-nodes).
+- The **numpy backend** computes real values for all vertices at once. It is the reference implementation, the runtime of a Python pass, and the evaluator on which the [reduction analyses](culling.md) run. 
+- The **shader-node backend** emits nodes into a material group and the **Geometry Nodes backend** into a node tree; on these two a scalar is either a constant or a node socket. Constants are folded when the effect is built, identical subexpressions are emitted once, and identities such as $x + 0$ and $x \cdot 1$ produce no node. How each HLSL construct becomes a node is described in [MME Translation to Geometry Nodes](geometry-nodes-translation.md#how-an-mme-vertex-shader-becomes-nodes).
 
 Each pass is built on one of the two vertex backends:
 

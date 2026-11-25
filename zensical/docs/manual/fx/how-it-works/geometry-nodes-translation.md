@@ -1,12 +1,12 @@
 # MME Translation to Geometry Nodes
 
-An MME vertex shader computes a position and other outputs for each vertex. To reproduce that computation in Blender, FX represents the HLSL operations as Geometry Nodes, and it has to tell apart the values known when the effect is built from the inputs that vary while it plays. The examples on this page use the Synth test fixture and Beamman's Thunder lv2.
+An MME vertex shader computes a position and other outputs for each vertex. To reproduce that computation in Blender, FX represents the HLSL operations as Geometry Nodes, and it has to tell apart the values known when the effect is built from the inputs that vary while it plays.
 
 ## How an MME vertex shader becomes nodes
 
 ### The interpreter does the work, the backend writes the nodes
 
-`FxExec` interprets the shader symbolically ([one interpreter, three backends](index.md#one-interpreter-three-backends)). A value known at build time, such as a constant, is folded into the result. A value that varies, such as a vertex position or a loop index, must be represented by a node output, and `MmeGeoBackend` emits nodes for the operations on it, emitting each identical operation only once. The same interpreter can instead drive the Python backend, which produces numpy arrays.
+`FxExec` interprets the shader symbolically. A value known at build time, such as a constant, is folded into the result. A value that varies, such as a vertex position or a loop index, must be represented by a node output, and `MmeGeoBackend` emits nodes for the operations on it, emitting each identical operation only once.
 
 This keeps out every node that a constant would make unnecessary, while preserving each operation that depends on runtime inputs. Some constructs cannot be represented by a fixed node graph and need the [Python fallback](#when-an-operation-cannot-be-translated).
 
@@ -276,11 +276,6 @@ Where your nodes live decides what a rebuild does to them, because a pass whose 
 | Nodes inside the generated pass group, or a generated branch | **lost**: replaced with the new tree | – |
 | The pass material | see below | – |
 
-What can be restored is limited: the nodes *inside the frame*, with their settings and links, and links to the two ends of the frame. A copy that **cannot** be fully restored (Repeat, Simulation or For-Each zones, links to nodes outside the frame, a setting that no longer exists) is counted as lost, and FX then **keeps the previous wrapper**, renamed and with a fake user, so that you can recover what did not carry over. Test complex zones, external links and edits to generated branches before relying on them.
-
-An unchanged pass keeps everything: the object, the tree, your frames and its bake. After a rebuild the pass's visibility flags and action are carried over, and a pass whose replacement fails stays as it was.
-
-**Materials.** A controlled test on an earlier build showed that an edited material kept its edit once (FX logged *material was edited; only its pixel shader group was regenerated*) and was reset on a second consecutive rebuild. Treat this as an observation to verify again on your build, not a guarantee. Which material to edit is explained in [the instanced material](shader-translation.md#the-instanced-material).
 
 ## Particles and instance editing
 
@@ -296,7 +291,7 @@ Everything here sits *before* the Bake node, so these edits are part of the bake
 
 ## When an operation cannot be translated
 
-FX tries the Geometry Nodes build first. When the interpreter meets something whose value it cannot know without running the shader per vertex, it raises _unsupported_, and **only that pass** falls back to the Python backend. The effect's other passes stay on Geometry Nodes.
+When the interpreter meets something whose value it cannot know without running the shader per vertex, it raises _unsupported_, and **only that pass** falls back to the Python backend. The effect's other passes stay on Geometry Nodes.
 
 <!-- prettier-ignore -->
 | Cause | Message in the log | Example in the Synth fixture |
