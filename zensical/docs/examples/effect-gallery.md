@@ -7,7 +7,7 @@ hide:
 
 See how each effect looks in MMD, just after import into Blender, and after adjustments in Blender. Drag the divider or use the arrow keys to compare the images. Use the button in the corner to open a larger view.
 
-The gallery shows which details carry over and which may need tweaking. See [FX limitations](../manual/fx/index.md#limitations).
+The gallery shows which details carry over and which may need tweaking.
 
 ## Beamman's Thunder
 

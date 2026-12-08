@@ -5,7 +5,7 @@ hide:
 
 # Disclaimer
 
-New repos nowadays don't even include AI disclaimers but as a member of both the art community and programming community, I feel like it is right for you, the users, to know. As we all know, genAI has been creeping on every aspect of our lives. It has basically taken over programming and is scarily disrupting creative industries. <u>This add-on was made with the heavy use of Claude, and wouldn't have existed without its work.</u>
+New repos nowadays don't even include AI disclaimers but as a member of both the art community and programming community, I feel like it is right for you, the users, to know. As we all know, genAI has been creeping on every aspect of our lives. It has basically taken over programming and is scarily disrupting creative industries. <u>This add-on was made with the heavy use of AI Agents, and wouldn't have existed without its work.</u>
 
 Everyone has their own tolerance of AI usage. If you feel that this add-on is slop as a result, you are entitled to that opinion. I do not hold any grudge if you feel uncomfortable using this software, nor will I hold it against you. Too many grifters on Twitter/X post about the next "artist replacement" tool, leaving a bad taste for everyone.
 

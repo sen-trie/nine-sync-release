@@ -6,8 +6,7 @@ The **pixel shader** of an MME effect decides the colour and transparency of eac
 
 ### Tr and Si
 
-Effects read the accessory's **Tr** and **Si** ([where they come from](import.md#what-happens-to-the-accessorys-size-and-opacity))
-through drivers; `Si` is multiplied by the accessory unit (10).
+Effects read the accessory's **Tr** and **Si** through drivers. `Si` is multiplied by the accessory unit (10).
 
 ### Effect Parameters
 

@@ -19,24 +19,24 @@ Use the storyboard to set the initial character poses, place location markers an
 
 ## 2. Send the blocking to MMD
 
-Use NineSync Core’s **PMM Create** to [export the blocked scene to MMD](export-to-mmd.md). Turn on **Link to Syncer** before exporting to set the exported PMM as the **Source PMM** and map its models to the Blender scene. Send the project to the MMD animator.
+Open **PMM Create** in NineSync Core and select the models and animation channels to send. Turn on **Link to Syncer**, then click **Create PMM** to set the exported file as the **Source PMM** and map its models to the Blender scene. Send the project to the MMD animator.
 
 ## 3. Animate in parallel
 
-The MMD animator opens the exported PMM, animates their part and saves the updated project. Meanwhile, the Blender animator continues in the original scene and keeps their animation on separate NLA tracks. They can also [animate with Rigify controls](rigify-vmd.md).
+The MMD animator opens the exported PMM, animates their part and saves the updated project. Meanwhile, the Blender animator continues in the original scene and keeps their animation on separate NLA tracks. They can also animate with Rigify controls.
 
 ## 4. Sync the MMD animation and layer it in Blender
 
 1. In the **NineSync** tab, check that **Source PMM** points to the updated project and that each model has the right **Target**. If a model is missing from the Blender scene, import its PMX with mmd_tools.
-2. Choose your sync settings and click **Sync Now**. See [PMM Sync](../manual/core/pmm-sync/index.md).
+2. Choose your sync settings and click **Sync Now**.
 
 <div class="ns-media"><strong>Screenshot</strong><span>The NineSync panel after the first sync.</span></div>
 
 NineSync puts the imported motion and morphs in separate NLA clips. Layer your Blender animation on higher tracks so your existing strips stay intact when you sync again. You can also sync camera animation and global lighting. With NineSync FX installed, static `.x` accessories and some MMEffects can follow.
 
-For later revisions, click **Preview** to check what changed in the PMM, then click **Sync Now** to apply the updates. See [Checking for changes](../manual/core/pmm-sync/synchronization.md#checking-for-changes).
+For later revisions, click **Preview** to check what changed in the PMM, then click **Sync Now** to apply the updates.
 
-If you edited an imported clip directly, check [What happens to your edits](../manual/core/pmm-sync/synchronization.md#what-happens-to-your-edits) before syncing.
+If you edited an imported clip directly, save your edits in a separate action or NLA strip before syncing. Resyncing a changed clip can replace the keys in the imported action.
 
 ## 5. Finish the shot in Blender
 

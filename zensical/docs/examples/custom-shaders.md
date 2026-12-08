@@ -5,15 +5,22 @@ hide:
 
 # Custom Shaders with Noise and Voronoi
 
-Add Blender's procedural textures to a generated pass material to change how the effect looks. For the basics, see [Shader Nodes Setup](../manual/fx/shader-nodes.md).
+This example uses `Beamman's Fire lv1`. This example add procedural textures to its generated pass material in order to change the colour of the flames.
 
-## Steps
+## 1. Open the pass material
 
-1. Select a pass object from an imported effect and open its material in the **Shader Editor**. Edit the ordinary pass material. See [How the instanced material works](../manual/fx/how-it-works/shader-translation.md#the-instanced-material).
-2. Find the pixel-shader group and trace the connection that feeds its colour.
-3. Add **Noise Texture** and **Voronoi Texture** nodes. Feed both **Vector** inputs from a **Texture Coordinate** output, such as **UV**.
-4. Add a **Mix** node. For example, use Voronoi's **Distance** as the factor and Noise's **Color** as the second input.
-5. Connect the result to the colour input, or multiply it with the existing colour.
+- Import the `Fire_lv1.x` accessory, select the object `Fire_lv1.x_MainTec0_Fire` and open the pass material in the **Shader Editor**. 
+- Find the generated shader group `Fire_lv1.x_MainTec0_Fire`, and follow its **Color** output to see where the material gets its colour.
 
-<div class="ns-media"><strong>Screenshot</strong><span>The edited material with Noise and Voronoi feeding a Mix node.</span></div>
-<div class="ns-media"><strong>Render</strong><span>The effect before and after the change.</span></div>
+## 2. Mix Noise and Voronoi
+
+- Add a **Noise Texture** and **Voronoi Texture** node. Feed both **Vector** inputs from the same **Texture Coordinate** output, set to **Object**.
+- Add a **Mix** node set to **Color**. Connect Voronoi's **Distance** to **Factor** and Noise's **Color** to **B**, then choose a base colour for **A**.
+
+![Shader Editor showing Object coordinates feeding Noise and Voronoi, with the textures connected to a Mix node](../assets/images/examples/shader-noise-voronoi-nodes.webp)
+
+## 3. Apply the colour and compare
+
+- Connect **Mix → MMD gamma** where the material uses the effect colour, or multiply the result with the existing colour. 
+
+![The original orange fire on the left and the cooler multicoloured fire on the right](../assets/images/examples/shader-fire-result.webp)

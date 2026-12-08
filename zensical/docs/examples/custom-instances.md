@@ -5,28 +5,33 @@ hide:
 
 # Custom Geometry Nodes with Instances
 
-Use **Edit Particle Instances** to vary the size of an effect's sprites, remove some of them, or replace them with a mesh of your own.
+This example uses `Beamman's Thunder lv2` and its `MainTec0_Particle` pass (The original effect misspells particle). This example uses a cube to delete the particle instances that clip inside.
 
-## What the pass does
+## 1. Enable editing on a sprite pass
 
-The particle pass creates an instance for each sprite. It runs the nodes in the **Edit Particle Instances** frame before realising the instances, so your changes are included in the bake. Set **Particle Mesh** to replace every sprite with a copy of your mesh. Each copy follows the sprite's orientation and size. See [Generated Attributes](../manual/fx/geometry-nodes/generated-attributes.md).
+- Import the `Thunder_lv2_2.x` accessory. In **Selected Effect → Effect Details → Passes**, select **MainTec0 / Paritcle**.
+- In **Pass Details**, turn on **Edit Particle Instances** and **Enable Geometry Node Editing**. The first switch makes individual sprites editable as instances. The second previews the live nodes in the viewport.
 
-## Steps
+![The Paritcle pass modifier with Geometry Node Editing and Enable Instance Editing checked](../assets/images/examples/thunder-particle-pass-settings.webp)
 
-1. Import an accessory with a sprite pass and select that pass object.
-2. In **Selected Effect > Effect Details > Selected Pass**, turn on **Edit Particle Instances**. This option appears on sprite passes.
-3. Turn on **Enable Geometry Node Editing** for the pass.
-4. In the **Geometry Nodes** editor, find **Edit Particle Instances (needs the panel checkbox)**.
-5. Add nodes that work on instances. For example, connect **Random Value** to **Scale Instances** to vary the sizes, or set **Delete Geometry** to the **Instance** domain to remove some sprites.
-6. To replace the sprite mesh, choose an object in the modifier's **Particle Mesh** field.
-7. Check the result in the viewport, then click **Bake Changed** under **Scene Bake**.
-8. Render a frame to check how the effect looks.
+## 2. Use a cube to delete instances
 
-<div class="ns-media"><strong>Screenshot</strong><span>The Edit Particle Instances frame with Random Value driving Scale Instances.</span></div>
-<div class="ns-media"><strong>Render</strong><span>The effect before and after replacing sprites with a custom mesh.</span></div>
+- In object mode, add a default cube, shift-A->Mesh->Cube. Position and scale it over the particles you want to remove. Set **Display As** to **Wire** and disable it in renders so it can serve as a guide.
+- In the **Geometry Nodes** editor, find **Edit Particle Instances (needs the panel checkbox)**. Set **Delete Geometry** to the **Instance** domain and keep it before **Realize Instances**.
+- Connect the cube mask's Boolean output to **Selection** on **Delete Geometry**. The screenshot shows the mask nodes grouped under **Inside Cutter Cube**. Add **Random Value → Scale Instances** connection to vary the sizes of the remaining particles.
 
-## Notes
+![Actual Thunder particle node graph with Inside Cutter Cube feeding Delete Geometry on the Instance domain](../assets/images/examples/thunder-particle-cube-mask-nodes.webp)
 
-- Keep a copy of your instance edits so you can restore them after a rebuild. See [Which edits survive rebuilds](../manual/fx/how-it-works/geometry-nodes-translation.md#which-edits-survive-rebuilds).
-- **Edit Particle Points** works on the **Point** domain on any looped pass. Use **Edit Particle Instances** to work on the resulting sprite instances.
-- A replacement mesh follows the sprite's normal. Check its orientation in your render engine.
+## 3. Adding a cube mask
+
+- To build the cube mask, use **Object Info** set to **Relative** to read the cube's transform, then pass it through **Invert Matrix**. 
+- Use **Transform Point** with that inverted matrix and the instance **Position** to get the position in the cube's local space. 
+- Take the **Absolute** value, use **Separate XYZ**, and combine the three components with two **Maximum** nodes. 
+- A **Less Than or Equal** comparison against `1` gives the Boolean mask for the default cube. Move, rotate or scale the cutter with its object transform.
+
+## 4. Preview and bake the cut
+
+- Move the cube across the particle cloud and watch the cut move in the viewport.
+- Once the cut looks right, click **Bake Changed** under **Scene Bake** and render a frame to check the baked result (Cube wireframe displayed for clarity)
+
+![Thunder lv2 particle passbefore the cut on the left and with the cube mask active on the right](../assets/images/examples/thunder-particle-cube-cut-comparison.webp)
