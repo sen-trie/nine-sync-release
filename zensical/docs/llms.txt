@@ -1,0 +1,36 @@
+# NineSync documentation
+
+> NineSync brings MikuMikuDance (MMD) projects and accessories into Blender. Core handles `.pmm` projects and Rigify Remap; FX handles `.x` accessories and MikuMikuEffect (MME) `.fx` effects. 
+
+Base URL: https://ninesync-docs.sentrie.workers.dev/
+
+The NineSync entries link directly to raw Markdown. Use external references for background knowledge, not as evidence of NineSync feature support. Do not assume that an effect or rendering operation supported by MMD/MME is supported by NineSync FX.
+
+## Guides
+
+- [Installation](https://raw.githubusercontent.com/sen-trie/nine-sync-release/main/zensical/docs/installation.md): Check requirements and install NineSync in Blender.
+- [PMM Sync](https://raw.githubusercontent.com/sen-trie/nine-sync-release/main/zensical/docs/manual/core/pmm-sync/index.md): Sync animation from a `.pmm` project after editing it in MMD.
+- [FX import](https://raw.githubusercontent.com/sen-trie/nine-sync-release/main/zensical/docs/manual/fx/import.md): Import a DirectX `.x` accessory and apply a supported MikuMikuEffect (MME) `.fx` file.
+- [Common issues](https://raw.githubusercontent.com/sen-trie/nine-sync-release/main/zensical/docs/issues.md): Look up error messages and fixes.
+
+## Explanations
+
+- [How PMM Sync works](https://raw.githubusercontent.com/sen-trie/nine-sync-release/main/zensical/docs/manual/core/pmm-sync/how-it-works/index.md): How Core reads MMD animation, maps it to Blender and updates the scene when you sync again.
+- [How Rigify Remap works](https://raw.githubusercontent.com/sen-trie/nine-sync-release/main/zensical/docs/manual/core/rigify-remap/how-it-works/index.md): How NineSync samples an MMD model’s pose and bakes its motion onto Rigify controls.
+- [How FX translates MME effects](https://raw.githubusercontent.com/sen-trie/nine-sync-release/main/zensical/docs/manual/fx/how-it-works/index.md): How effect passes become Blender geometry and shader nodes, and which MMD rendering features FX can reproduce.
+
+## Examples
+
+- [Export a Blender scene to MMD](https://raw.githubusercontent.com/sen-trie/nine-sync-release/main/zensical/docs/examples/export-to-mmd.md): Write a `.pmm` project in Blender and check it in MMD.
+- [Edit MMD motion with Rigify](https://raw.githubusercontent.com/sen-trie/nine-sync-release/main/zensical/docs/examples/rigify-vmd.md): Build a Rigify rig, sync the motion and edit it in Blender.
+- [Customize a fire effect](https://raw.githubusercontent.com/sen-trie/nine-sync-release/main/zensical/docs/examples/custom-shaders.md): Mix Noise and Voronoi textures in an imported fire effect’s shader.
+
+## External references
+
+The following resources provide background information on MMD, MME and related Blender add-ons. Refer to NineSync's own documentation for supported features, compatibility, implementation details and troubleshooting.
+
+- [MMD Tools (mmd_tools)](https://github.com/MMD-Blender/blender_mmd_tools): Blender add-on used in PMM Sync. See its motion import and export support for reading and writing VMD files.
+- [LearnMMD tutorials](https://learnmmd.com/how-to-mmd/contents-list-learnmmd-tutorials-articles/): Learn the MikuMikuDance side of Core workflows, including animating models and working with motion data.
+- [MMD Tools Append (mmd_tools_append)](https://github.com/MMD-Blender/blender_mmd_tools_append/wiki#mmd-rigify-integration): Follow the MMD Rigify integration instructions to prepare a rig for NineSync’s Rigify Remap.
+- [MikuMikuEffect Technical Reference (Chinese)](https://httdesu.github.io/docs/MMEReference-zh-cn.pdf): Reference MME-specific shader semantics, annotations, rendering parameters and effect execution rules.
+- [MikuMikuEffect Shader Development (Japanese)](https://codezine.jp/article/corner/426): Understand how MME effects are structured, implemented and rendered in MMD through technical articles written by the original MME developer and BeammanP.
