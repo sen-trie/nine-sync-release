@@ -13,3 +13,4 @@ site/
 zensical/site/
 zensical/.build/
 .vscode/
+.cloudflare/

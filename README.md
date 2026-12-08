@@ -4,6 +4,8 @@
 
 NineSync brings MikuMikuDance (MMD) projects into Blender. Import and sync PMM projects, including model animations, morphs, cameras, lighting, audio, accessories and certain MME effects.
 
+See the [NineSync documentation](https://ninesync-docs.sentrie.workers.dev/) for installation, guides and troubleshooting.
+
 ## Project Scope
 
 NineSync is developed across two components:
@@ -35,12 +37,6 @@ Install the combined extension **or** the two standalone add-ons, not both at on
 4. Click **Sync Now** to import or update the project.
 
 You can also import `.x` accessories directly with **File > Import > MMD Accessory (.x)**.
-
-## Documentation
-
-Guides and manuals: [ninesync-docs.sentrie.workers.dev](https://ninesync-docs.sentrie.workers.dev/)
-
-Check the wiki for more details.
 
 ## Contributing
 

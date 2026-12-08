@@ -1,10 +1,12 @@
 # FX Architecture
 
-MME effects describe rendering in HLSL for the GPU, while Blender represents geometry and shading with two separate node systems. FX aims to translate the one into the other, with the goal of keeping the effect's inputs editable, and rebuild an effect repeatedly without discarding work that has not changed.
+MME effects describe rendering in HLSL for the GPU, while Blender represents geometry and shading with two separate node systems. FX aims to translate the one into the other, with the goal of keeping the effect's inputs editable in Blender.
 
 ## What are MME effects?
 
-An MME effect is a Direct3D 9 effect file, written in HLSL, that declares global variables, functions, texture samplers and *techniques*. A technique is a sequence of *passes*, and each pass binds a vertex shader, a pixel shader and render states such as the blend mode and culling. Globals carry *semantics* and *annotations* that tell MME what to put into them, such as `WORLDVIEWPROJECTION` for the transformation matrix or `TIME` for the elapsed time. The table maps each of these onto what FX makes of it.
+An MME effect is a Direct3D 9 effect file, written in HLSL, that declares global variables, functions, texture samplers and *techniques*. A technique is a sequence of *passes*, and each pass binds a vertex shader, a pixel shader and render states such as the blend mode and culling. Globals carry *semantics* and *annotations* that tell MME what to put into them, such as `WORLDVIEWPROJECTION` for the transformation matrix or `TIME` for the elapsed time. 
+
+This table maps each of these onto what FX makes of it.
 
 <!-- prettier-ignore -->
 | In the `.fx` | What it is | What FX makes of it |

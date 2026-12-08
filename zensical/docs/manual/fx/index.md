@@ -1,6 +1,6 @@
 # FX Import
 
-**FX Importer** brings MMD accessories (`.x`) into Blender and turns the MME effects (`.fx`) attached to them into Blender data: Geometry Nodes for the part of an effect that moves vertices, and Shader Nodes for the part that colours pixels.
+**FX Importer** brings MMD accessories (`.x`) into Blender and turns the MME effects (`.fx`) attached to them into Blender data.
 
 ## What you get
 
@@ -17,29 +17,26 @@
 
 - **1. [Getting Started](import.md)**
 
-    Import an accessory, see which `.fx` file is used and why.
+    Import an accessory, see which `.fx` file is used.
 
 - **2. [Geometry Nodes Setup](geometry-nodes/index.md)**
 
-    The settings that control how heavy effects are built, rebuilt and baked.
+    The settings that control how heavy effects are built and baked.
 
 - **3. [Shader Nodes Setup](shader-nodes.md)**
 
-    The controls on a selected effect: parameters, linked objects, opacity, the pass material.
+    The appearance of a selected effect: parameters, linked objects, opacity, the pass material.
 
 - **4. [How FX Works](how-it-works/index.md)**
 
-    The pipeline from `.x`/`.fx` to nodes. Read it when you want to
-    understand or customise what was generated.
+    The pipeline from `.x`/`.fx` to nodes. Read if you want a deeper understanding of how the node generation works.
 
 </div>
 
 ## Limitations
 
-- **Full-screen and post-process passes** (blur, depth of field, bloom on the whole image) are out of scope and are
-  skipped ([listed in Passes](geometry-nodes/index.md#inspecting-and-repairing)).
-- **Binary `.x` files** cannot drive an effect; only text `.x` files can.
-- **Not every vertex or pixel shader can be translated.** When one cannot, FX uses a documented fallback instead of
-  guessing; see [Geometry Nodes translation](how-it-works/geometry-nodes-translation.md#when-an-operation-cannot-be-translated)
+- **Full-screen and post-process passes** (blur, depth of field, bloom on the whole image) are out of scope and are skipped.
+- MME effects of binary `.x` files cannot be processed.
+- **Not every vertex or pixel shader can be translated.** In that instance, FX uses a fallback; see [Geometry Nodes translation](how-it-works/geometry-nodes-translation.md#when-an-operation-cannot-be-translated)
   and [Shader translation](how-it-works/shader-translation.md#unsupported-operations-and-approximations).
-- Effects are **not guaranteed to look identical to MMD**. Render engines, blend rules and sampling differ.
+- Effects cannot be guaranteed to look identical to MMD, due to difference in render engines, drawing order and lighting.
