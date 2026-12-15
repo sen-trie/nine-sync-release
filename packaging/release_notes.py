@@ -9,7 +9,7 @@ What goes in, and where it comes from:
     release, up to the one in this build. They are read from the component's own CHANGELOG.md at the release commit,
     so unreleased entries cannot appear. Each bullet is condensed to its first sentence; nothing is written that is
     not in a changelog. A version without a changelog section is reported as missing, never filled in.
-  * Bundled-specific changes (packaging, installation, integration): the `## [Unreleased]` section of this
+  * Bundled-specific changes: the target version's changelog section, or the `## [Unreleased]` section of this
     repository's CHANGELOG.md, verbatim, plus factual bundled-dependency version changes from the artifact manifests.
   * Baseline: the artifact-manifest.json of the previous published (non-draft) Bundled release. If there is none, or it
     has no manifest, the notes say so instead of guessing.
@@ -263,6 +263,11 @@ def unreleased_of(text):
     return parse_changelog(text).get("unreleased", [])
 
 
+def bundle_notes_for(text, version):
+    sections = parse_changelog(text)
+    return sections.get(uc.parse_tag(version), sections.get("unreleased", []))
+
+
 def pr_section(api, cfg, bundled, ref, targets):
     """Draft notes for the rolling PR (targets as built by update_components.select_targets)."""
     current = {
@@ -377,7 +382,7 @@ def main(argv=None):
         if any(v["version"] is None for v in current.values()):
             raise uc.Failure("artifact manifest has no X.Y.Z component versions")
         with open(CHANGELOG, encoding="utf-8") as handle:
-            unreleased = unreleased_of(handle.read())
+            unreleased = bundle_notes_for(handle.read(), args.version)
         text = draft_notes(
             api,
             cfg,

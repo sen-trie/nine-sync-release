@@ -66,6 +66,11 @@ class NotesTests(unittest.TestCase):
         self.assertEqual(len(out), 3)
         self.assertEqual(rn.dependency_changes({"a": {"version": "1"}}, {"a": {"version": "1"}}), [])
 
+    def test_draft_prefers_finalized_version(self):
+        text = "## [Unreleased]\n\n- Upcoming.\n\n## [0.4.0] - 2026-12-09\n\n- Wiki changes.\n"
+        self.assertEqual(rn.bundle_notes_for(text, "v0.4.0"), ["Wiki changes."])
+        self.assertEqual(rn.bundle_notes_for(text, "v0.4.1"), ["Upcoming."])
+
     def test_finalize_keeps_history_and_refuses_misuse(self):
         text = "# Changelog\n\n## [Unreleased]\n\n- New thing.\n\n## [0.1.0]\n\n- Old thing.\n"
         with tempfile.TemporaryDirectory() as d:
