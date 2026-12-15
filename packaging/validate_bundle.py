@@ -60,6 +60,23 @@ def tuple_from(source, name):
     return tuple(int(p) for p in match.group(1).replace(" ", "").split(",") if p) if match else None
 
 
+def bl_info_version_matches(source, version):
+    try:
+        for node in ast.parse(source).body:
+            if not isinstance(node, ast.Assign) or not isinstance(node.value, ast.Dict):
+                continue
+            if not any(isinstance(t, ast.Name) and t.id == "bl_info" for t in node.targets):
+                continue
+            for key, value in zip(node.value.keys, node.value.values):
+                if isinstance(key, ast.Constant) and key.value == "version":
+                    if isinstance(value, ast.Name):
+                        return version is not None and value.id == "ADDON_VERSION"
+                    return ast.literal_eval(value) == version and version is not None
+    except (ValueError, SyntaxError):
+        pass
+    return False
+
+
 def main(argv=None):
     parser = argparse.ArgumentParser()
     parser.add_argument("zip")
@@ -129,9 +146,9 @@ def main(argv=None):
     rep.check("versions: Core, FX and bundle found", None not in (core_v, fx_v, bundle_v, man_v), str((core_v, fx_v, bundle_v, man_v)))
     if None not in (core_v, fx_v, bundle_v, man_v):
         rep.check("versions: manifest == BUNDLE_VERSION", man_v == bundle_v)
-    rep.check("versions: bl_info follows ADDON_VERSION in components",
-              all(re.search(r'"version":\s*ADDON_VERSION', data.get(p, b"").decode("utf-8")) for p in
-                  ("ninesync_core/__init__.py", "ninesync_fx/__init__.py")))
+    rep.check("versions: bl_info matches ADDON_VERSION in components",
+              bl_info_version_matches(data.get("ninesync_core/__init__.py", b""), core_v)
+              and bl_info_version_matches(data.get("ninesync_fx/__init__.py", b""), fx_v))
     expected_name = "nine-sync-%s-blender-extensions.zip" % manifest.get("version")
     rep.check("file name matches version", os.path.basename(path) == expected_name, os.path.basename(path))
 

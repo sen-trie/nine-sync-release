@@ -306,7 +306,7 @@ def run_prefs_set():
     else:
         check("the panel lists the import scale and FX's settings", all(n in shown.props for n in ("use_import_scale", "import_scale") + FX_NAMES), shown.props)
     core = importlib.import_module(PKG + ".ninesync_core.ui.preferences")
-    fx_cache = importlib.import_module(PKG + ".ninesync_fx.runtime.cache_store")
+    fx_cache = importlib.import_module(PKG + ".ninesync_fx.runtime.cache.cache_store")
     found = core.addon_preferences()
     check("Core's addon_preferences() resolves the bundle's class", found is not None and found.as_pointer() == prefs.as_pointer(), found)
     check("FX resolves the same object", fx_cache._preferences() is not None and fx_cache._preferences().as_pointer() == prefs.as_pointer())
