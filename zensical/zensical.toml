@@ -8,7 +8,7 @@ repo_url = "https://github.com/sen-trie/nine-sync-release"
 repo_name = "nine-sync-release"
 edit_uri = "edit/main/zensical/docs/"
 extra_css = ["https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css", "assets/extra.css", "assets/components.css"]
-extra_javascript = ["https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js", "https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/auto-render.min.js", "assets/math.js", "assets/changelog.js", "assets/pagenav.js", "assets/compare.js"]
+extra_javascript = ["https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js", "https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/auto-render.min.js", "assets/math.js", "assets/changelog.js", "assets/pagenav.js", "assets/compare.js", "assets/install.js"]
 
 # Navigation: "Manual" holds the features, each indented under it; a feature's own pages and its "How ... Works" group are
 # indented under the feature, with the technical pages last. "Examples" follows the Manual. navigation.expand keeps those
@@ -28,6 +28,7 @@ nav = [
     ] },
     { "PMM Sync" = [
       "manual/core/pmm-sync/index.md",
+      { "Supported Project Formats" = "manual/core/pmm-sync/supported-project-formats.md" },
       { "PMM Reading and Writing" = "manual/core/pmm-sync/reading-and-writing.md" },
       { "Synchronization" = "manual/core/pmm-sync/synchronization.md" },
       { "Accessories and Effects in a PMM Sync" = "manual/core/pmm-sync/accessories-and-effects.md" },
@@ -56,6 +57,7 @@ nav = [
         { "Generated Attributes" = "manual/fx/geometry-nodes/generated-attributes.md" },
       ] },
       { "Shader Nodes Setup" = "manual/fx/shader-nodes.md" },
+      { "Compositor Assets" = "manual/fx/compositor-assets.md" },
       { "How FX Works" = [
         "manual/fx/how-it-works/index.md",
         { "MME Translation to Geometry Nodes" = "manual/fx/how-it-works/geometry-nodes-translation.md" },
@@ -71,6 +73,7 @@ nav = [
       { "Preparing a Blender Scene for Export to MMD" = "examples/export-to-mmd.md" },
       { "Setting Up Rigify and Importing VMD Motion" = "examples/rigify-vmd.md" },
       { "Effect Compatibility Gallery" = "examples/effect-gallery.md" },
+      { "Set Up AutoLuminous" = "examples/autoluminous.md" },
       { "Nuke2 Showcase" = "examples/nuke2.md" },
       { "Custom Geometry Nodes with Instances" = "examples/custom-instances.md" },
       { "Custom Shaders with Noise and Voronoi" = "examples/custom-shaders.md" },

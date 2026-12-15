@@ -4,7 +4,7 @@
 
 ## Which frames are baked
 
-`bake_frames` starts from the keyframes of the model's moving tracks. Between them it samples every frame in gaps of six frames or fewer, and every second frame in longer gaps. The dense sampling of short gaps keeps quick movements, such as an IK-driven leg swing, close to the source motion. The baked keys are linear.
+`bake_frames` starts from the keyframes of the model's moving tracks. Between them it samples every frame in gaps of six frames or fewer, and every second frame in longer gaps. The dense sampling of short gaps keeps quick movements, such as an IK-driven leg swing, close to the source motion. The bake adds samples at animated switch keys and around abrupt changes, using holds to keep those changes sharp. Other baked keys are linear.
 
 ## Preparing the rig
 
@@ -35,4 +35,4 @@ Cleanup runs even if the bake fails. It removes the temporary empties and constr
 
 When the signature matches and the F-curves line up with the frame list, NineSync can keep the old values and bake again only the frames whose hashes changed. If at most 70 % of the frames changed, it patches those frames and uses `keep_continuous` to align the rotations across the patched spans; above 70 % it bakes the whole clip again. Reuse assumes that the rig's constraints still evaluate the same way.
 
-Changing an IK/FK switch alone leaves the sync plan unchanged, so it is applied with **Force Resync**. The new mode changes the bake signature, and the whole clip is baked again.
+The sync plan includes static limb settings and keyed switch animation in its motion signature. A change can trigger an updated bake. If Preview marks the update **Blocked** to protect edited output, use **Force Resync** to replace that output.

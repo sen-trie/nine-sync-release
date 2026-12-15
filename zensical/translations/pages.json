@@ -10,6 +10,7 @@
     {"path": "examples/custom-instances.md", "owner": "fx"},
     {"path": "examples/custom-shaders.md", "owner": "fx"},
     {"path": "examples/effect-gallery.md", "owner": "fx"},
+    {"path": "examples/autoluminous.md", "owner": "fx"},
     {"path": "examples/nuke2.md", "owner": "fx"}
   ]
 }

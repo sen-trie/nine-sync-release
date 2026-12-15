@@ -11,13 +11,19 @@ MMD Tools Append can integrate a Rigify rig in two ways ([details](creating-rigi
 | MMD Compatibility Focused | The MMD bone names sit on the Rigify controls, so the ordinary PMM import already keys the controls. No extra work is needed. | **Nothing** |
 | Rigify Operability Focused | The MMD bones follow Rigify's deform bones, so PMM motion on the MMD bones would not move the controls you animate with. NineSync carries the motion onto the controls. | **Rigify focused** |
 
-## Using it
+## Steps
 
 The **Rigify Remap** panel appears in the **NineSync** tab only when a sync target is a rig converted with MMD Tools Append. Other Rigify rigs are not detected.
 
-<!-- SCREENSHOT: Rigify Remap panel -->
+<figure markdown="1">
 
-1. Set up and sync the model as in [PMM Sync](../pmm-sync/index.md).
+![PMM Bridge model and motion clips above the matching Rigify Remap target](../../../assets/images/ui/rigify-sync-original-names.webp){ width=405 height=662 loading=lazy }
+
+<figcaption>Rigify Remap transfers MMD motion to editable Rigify controls while keeping the original motion clip.</figcaption>
+
+</figure>
+
+1. In [Import Project](../pmm-sync/index.md#using-pmm-sync), select **Use Existing Rig**, choose the integrated rig and complete the first sync.
 2. Open **Rigify Remap**. Each Rigify target has its own box.
 3. Check **Remap**: **Rigify focused** carries the PMM motion onto the controls; **Nothing** leaves it on the MMD bones.
 4. Optional: choose a **Clip** (it is independent of the **Motion** and **Shapekey** clips, and is cleared if you change the target).
@@ -29,13 +35,23 @@ The **Rigify Remap** panel appears in the **NineSync** tab only when a sync targ
 
 The result is an action named `MMDBridge_<model>_rigify` on its own NLA track, with linear keys on the controls. It is separate from the **Motion** clip, which keeps the PMM motion on the MMD bones.
 
+<figure markdown="1">
+
+![Blender NLA tracks for the remapped Rigify action and original motion](../../../assets/images/ui/rigify-nla.webp){ width=1410 height=296 loading=lazy }
+
+<figcaption>Use the separate NLA track to mute or edit the remapped animation independently.</figcaption>
+
+</figure>
+
 ## IK and FK
 
-Rigify limbs have an IK/FK switch. The remap follows each limb's switch **as it is set when the remap runs** (below 0.5 counts as IK). Rows of the other mode show as inactive in the mapping dialog.
+The remap follows the rig's IK/FK settings. For an unkeyed limb, it uses the current setting (below 0.5 counts as IK). For keyed switches, it samples the active action and enabled NLA strips, adding samples around abrupt changes so the baked controls follow the timing. Key the switches before syncing if the animation needs both modes.
 
-- The switch is only read. Changing it afterwards does not mark the remap out of date, and a plain **Sync Now** skips it. Use **Force Resync** in the **PMM Motion Inspector** to carry the motion through the other mode.
+- After changing the switch settings or keys, use **Preview** to check the remap update. If edited output blocks the update and you want to replace it, use **Force Resync** in the **PMM Motion Inspector**.
 - MMD's leg IK targets are always carried, even with the legs in FK, because the rig still runs MMD's IK on each knee.
 - With **MMD Leg IK** switched on for the model, the legs are carried through their FK controls and the switch is keyed to FK in the remap clip, since Rigify's own leg IK would choose its own knee.
+
+The remap also handles split-spine layouts and preserves eye roll alongside gaze on supported converted rigs.
 
 ## Editing mappings
 
@@ -46,7 +62,7 @@ Rigify limbs have an IK/FK switch. The remap follows each limb's switch **as it 
 
 ## Limitations
 
-- The remap bakes keys on the controls, it does not create IK/FK animation or a Rigify-native animation you authored.
+- The remap bakes keys on the controls using the IK/FK animation already on the rig.
 - The remap matches the *evaluated pose* of the MMD bones, it does not recreate MMD's original animation channels ([why](how-it-works/index.md#what-is-preserved)).
 
 For a worked example, see [Setting Up Rigify and Importing VMD Motion](../../../examples/rigify-vmd.md).

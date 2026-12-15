@@ -40,7 +40,7 @@ Accept the notice and use **Retime to Scene FPS**.
 
 ### The models are the wrong size
 
-Use **Import at Scale 1.0 From Now On** from the warning and import the models again.
+Use **Use Scale 1.0 for Future Imports** from the warning and import the models again.
 
 ---
 

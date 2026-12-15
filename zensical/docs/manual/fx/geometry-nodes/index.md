@@ -2,11 +2,29 @@
 
 The **vertex shader** of an MME effect decides where every vertex of the accessory ends up (spread, wobble, billboard, trail…). FX compiles that shader into **Geometry Nodes** so effects move, deform and render in Blender without running Python on every frame.
 
-## Settings
+## FX Settings
 
-These options are in the **Settings** sub-panel of the **NineSync: FX Importer** panel. Some are shown only for the backend they apply to.
+These options are in the **Settings** sub-panel of the **NineSync: Accessory Effects** panel. Some are shown only for the backend they apply to.
 
-<!-- SCREENSHOT: NineSync: FX Importer panel -->
+=== "Geometry Nodes"
+
+    <figure markdown="1">
+
+    ![Geometry Nodes settings with Per-Particle Shader Stage and Transparency Order](../../../assets/images/ui/fx-settings-geometry.webp){ width=437 height=245 loading=lazy }
+
+    <figcaption>Transparency Order controls how overlapping copies of an effect are drawn.</figcaption>
+
+    </figure>
+
+=== "Python"
+
+    <figure markdown="1">
+
+    ![Python backend settings with Live Effect Preview enabled](../../../assets/images/ui/fx-settings-python.webp){ width=437 height=220 loading=lazy }
+
+    <figcaption>Live Effect Preview recalculates Python passes as you scrub the timeline.</figcaption>
+
+    </figure>
 
 <!-- prettier-ignore -->
 | Setting | Why FX exposes it | Affects |
@@ -54,18 +72,78 @@ What counts as "changed" is documented with the architecture:
 - **Linked Objects**: objects, bones and morphs the effect reads.
 - **Passes**: every pass, whether it runs on **Geometry Nodes** or **Python**, loop counts and flags. Full-screen passes
   that were skipped are listed here.
-- **Selected Pass**: details of the pass object you selected: **Edit Particle Instances** (only on a pass made of particle sprites), **Enable Geometry Node Editing**, a bake-state hint and **Pass Material** (gamma and emission).
+- **Selected Pass** shows the backend, vertex outputs, material inputs and generated data for the selected pass.
+
+For editing controls, open **Selected Effect > Pass Details**. Particle passes also offer **Edit Particle Instances**. See [Pass Material](../shader-nodes.md#pass-material) for gamma and emission.
+
+=== "Passes"
+
+    <figure markdown="1">
+
+    ![Thunder passes and their Geometry Nodes backends](../../../assets/images/ui/fx-passes.webp){ width=437 height=560 loading=lazy }
+
+    <figcaption>Check which backend runs each pass before troubleshooting an effect.</figcaption>
+
+    </figure>
+
+=== "Selected Pass"
+
+    <figure markdown="1">
+
+    ![MainThunder pass with its vertex outputs, material inputs and generated data](../../../assets/images/ui/fx-selected-pass.webp){ width=437 height=240 loading=lazy }
+
+    <figcaption>Inspect the data that flows from the selected geometry pass to its material.</figcaption>
+
+    </figure>
 
 ### Editing the generated nodes
 
 **Enable Geometry Node Editing** (per pass, viewport only) shows the live node tree instead of the stored bake so that your edits appear at once; renders ignore it and keep reading the bake. It is not the same as **Live Effect Preview**, which only controls whether *Python-backend* passes recompute when the frame changes.
 
-A typical loop: turn on **Enable Geometry Node Editing**, edit in the stage frames (**Edit Source Mesh**, **Edit Final Geometry**, or **Edit Particle Instances** for particle sprites), check the viewport, then press **Bake Changed**. The Selected Pass tab warns "Edits are not baked yet: Bake Changed" while the bake is stale.
+A typical loop: turn on **Enable Geometry Node Editing**, edit in the stage frames (**Edit Source Mesh**, **Edit Final Geometry**, or **Edit Particle Instances** for particle sprites), check the viewport, then press **Bake Changed**. The panel warns "Edits are not baked yet: Bake Changed" while the bake is stale.
+
+<figure markdown="1">
+
+![Generated Geometry Nodes graph for an effect pass](../../../assets/images/ui/fx-geometry-nodes.webp){ width=1310 height=326 loading=lazy }
+
+<figcaption>Edit the generated node tree to change how the effect moves and deforms.</figcaption>
+
+</figure>
 
 ## Baking
 
 Baking stores the evaluated geometry for every frame, so playback and rendering read stored data instead of evaluating
 the effect. Open the **Scene Bake** sub-panel.
+
+=== "Packed in .blend"
+
+    <figure markdown="1">
+
+    ![Scene Bake storing frames in the Blender file](../../../assets/images/ui/fx-bake-packed.webp){ width=437 height=138 loading=lazy }
+
+    <figcaption>Pack bakes into the Blender file to keep them with the project.</figcaption>
+
+    </figure>
+
+=== "Disk"
+
+    <figure markdown="1">
+
+    ![Disk bake folder with Folder per Pass available](../../../assets/images/ui/fx-bake-disk.webp){ width=437 height=212 loading=lazy }
+
+    <figcaption>Save bakes to disk and optionally give each pass its own folder.</figcaption>
+
+    </figure>
+
+=== "Shared disk cache"
+
+    <figure markdown="1">
+
+    ![Share Bakes enabled with the Clear Shared Bakes button](../../../assets/images/ui/fx-bake-shared.webp){ width=437 height=212 loading=lazy }
+
+    <figcaption>Share Bakes lets projects reuse matching disk bakes.</figcaption>
+
+    </figure>
 
 | Control                                | What it does                                                                                                                                                                              |
 | -------------------------------------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
@@ -79,6 +157,14 @@ the effect. Open the **Scene Bake** sub-panel.
 
 The frame range is the scene's frame range. **Clear Shared Bakes** (disk and sharing on) empties the shared store.
 
+<figure markdown="1">
+
+![Selected Effect reporting that all ten Thunder passes are baked](../../../assets/images/ui/fx-bake-result.webp){ width=437 height=125 loading=lazy }
+
+<figcaption>Check the bake status before rendering to confirm that every pass is ready.</figcaption>
+
+</figure>
+
 <!-- prettier-ignore -->
 !!! tip "Bake memory"
     Blender keeps every baked frame of a pass in RAM, including disk bakes. FX drops the attributes that only the
@@ -89,6 +175,26 @@ The frame range is the scene's frame range. **Clear Shared Bakes** (disk and sha
 
 In the extension's preferences (**Edit > Preferences > Add-ons**). Standalone FX has its own page; the Bundled extension shows one NineSync page with Core and FX sections:
 
+=== "Standalone FX"
+
+    <figure markdown="1">
+
+    ![FX Importer preferences with cache limits and the node library](../../../assets/images/ui/fx-preferences.webp){ width=671 height=508 loading=lazy }
+
+    <figcaption>Set storage limits for the FX cache and shared bakes.</figcaption>
+
+    </figure>
+
+=== "Bundled"
+
+    <figure markdown="1">
+
+    ![NineSync preferences with Core import scale and FX cache settings](../../../assets/images/ui/fx-preferences-bundled.webp){ width=671 height=398 loading=lazy }
+
+    <figcaption>Manage the default import scale and FX cache limits in the same preferences panel.</figcaption>
+
+    </figure>
+
 | Preference                 | Default                          | Meaning                                                                                                                                |
 | -------------------------- | -------------------------------- | -------------------------------------------------------------------------------------------------------------------------------------- |
 | **Cache Folder**           | empty = a folder belonging to the installed extension | Where parsed `.x` geometry, pre-cull, strip and gate results and shared bakes are kept. The standalone FX and the Bundled extension have different default folders, so set the same folder in both to share it |
@@ -98,9 +204,15 @@ In the extension's preferences (**Edit > Preferences > Add-ons**). Standalone FX
 ## Core Node Library
 
 Shared node groups live in a library file, `mme_core.blend`. Most users never touch this. See
-[Shared Node Library](../how-it-works/shared-library.md) for what it holds. In the **Core Node Library** panel:
+[Shared Node Library](../how-it-works/shared-library.md) for what it holds. Open **Node Library** in the FX preferences to check the library path and group counts.
+
+<figure markdown="1">
+
+![Node Library path, group counts and buttons to open or rebuild the library](../../../assets/images/ui/fx-node-library.webp){ width=659 height=151 loading=lazy }
+
+<figcaption>Compare the groups in your project with the library before rebuilding the standard groups.</figcaption>
+
+</figure>
 
 - **Open FX Library .blend** opens the file FX reads and writes.
-- **Grow Library Automatically** adds newly built shared groups to the library.
-- **Save to Library** writes this file's shared groups to the library.
 - **Rebuild Standard** rebuilds the standard groups for your Blender version while keeping groups from imported effects. Use it if effects stop building after a Blender update.

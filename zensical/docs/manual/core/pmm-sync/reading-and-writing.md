@@ -4,7 +4,7 @@ MikuMikuDance saves projects as `.pmm` files. NineSync reads them to bring anima
 
 ## Reading a PMM
 
-NineSync only supports version 2 PMM files. The following table shows where their animation and other project data go in Blender.
+NineSync reads standard MMD PMM `0002` files and MikuMikuStudio PMM `0002` and `0003` files with recognized footers. For MMDX12 Studio and nanoem, see [Supported Project Formats](supported-project-formats.md). The table below shows where PMM animation and other project data go in Blender.
 
 <!-- prettier-ignore -->
 | PMM data | In Blender |

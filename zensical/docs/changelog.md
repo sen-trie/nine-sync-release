@@ -3,23 +3,64 @@
 # Changelog
 <div class="cl-filter" id="cl-filter"></div>
 
+## Core 0.10.1 {.cl-h data-comp="core"}
+
+**Features**
+
+- Simplified the NineSync sidebar by showing sync controls only after import.
+- Added a confirmation popup that flags missing files and issues in the saved project before import.
+
+**Fixes**
+
+- Fixed accessory sync for PMM files with garbled names in the accessory name table.
+
+## FX 0.8.2 {.cl-h data-comp="fx"}
+
+**Features**
+
+- Revised descriptions for compositor assets and removed demo assets.
+- Added **Remove Effect** function for global passes.
+
+## Core 0.10 {.cl-h data-comp="core"}
+
+**Features**
+
+- With **Use SDEF** enabled, One-Click Setup applies the model’s skinning settings.
+- Improved Rigify remapping for split spines, eye roll, and keyed IK/FK switches.
+- Added read-only sync for MMDX12 Studio (`.mmdxproj`), nanoem (`.nmm`, `.nma`), and MikuMikuStudio PMM `0002` and `0003` files with recognized footers.
+
+**Compatibility**
+
+- Added wrist IK baking for compatible ArmIKPlus rigs. Improved the optional leg IK bake for deep knee bends and separate foot and toe switches.
+
+## FX 0.8.1 {.cl-h data-comp="fx"}
+
+**Features**
+
+- Added 54 MME compositor assets to Blender's Asset Browser. The library includes 36 live groups, such as AutoLuminous Basic and Full, plus 18 variants with packed sample playback.
+- Improved accessory opacity and view-dependent geometry, and added diagnostics for passes that depend on MMD-only rendering.
+
 ## FX 0.8 {.cl-h data-comp="fx"}
 
 **Features**
 
-- Material diffuse alpha now follows accessory Tr, so keying Tr plays effects such as HitEffect.
-- View-dependent beams such as BeamMagnum_Thunder retain faces that become visible from the side.
-- Effect Info now warns when a pass samples data that only MMD renders, such as GPGPU particle state, mirror and water captures, or scene copies. Those effects import but cannot look like they do in MMD.
-- Developer tool: `python -m tools.mme` inspects an unpacked MME package and predicts how much of it converts.
+- **Apply Effect (.fx)** adds editable shader materials or Geometry Nodes deformation to existing Blender meshes.
+- Paired accessories can drive model effects and shape keys. Material effects include per-pass parameters and lighting controls.
+- Accessory passes can share generated node groups in the same effect.
 
-**Fixes**
+**Compatibility**
 
-- Fixed effect textures named with a leading backslash (for example `\mask.png`) not being found next to the effect.
+- Improved MME shader and texture sampling compatibility.
 
 ## Bundled 0.3 {.cl-h data-comp="bundle"}
 
 - The UI of the combined extension is now translatable.
 - Added Developer Guide, a translation glossary, a Translation issue template and catalog checks to support contributors.
+
+**Included**
+
+- NineSync: PMM Bridge (Core) [0.9.3]
+- NineSync: FX Importer (FX) [0.7.3]
 
 ## FX 0.7.3 {.cl-h data-comp="fx"}
 
@@ -39,7 +80,6 @@
 **Fixes**
 
 - Fixed bones staying in the rest pose on models whose PMX repeats bone names (such as rigs built with NEO).
-- Fixed heads, eyes and twist bones flipping round on models with partial rotation grants.
 
 ## Core 0.9.2 {.cl-h data-comp="core"}
 

@@ -5,7 +5,7 @@ hide:
 
 # Reporting and Triage
 
-Report problems on the [issue tracker](https://github.com/sen-trie/nine-sync-release/issues). Pick the template that fits and fill in the version fields. They let a report be tied to exact Core and FX builds. This tracker is the one place to report: you do not need to decide whether a problem is in Core or FX.
+Report feedback and problems on the [issue tracker](https://github.com/sen-trie/nine-sync-release/issues). Pick the template that fits and fill in the version fields.
 
 ## Before you report
 
@@ -14,10 +14,10 @@ Report problems on the [issue tracker](https://github.com/sen-trie/nine-sync-rel
 ## How reports are handled
 
 `New`
-: Every report is labelled `needs-triage` automatically, even if it skipped the template.
+: Every report is labelled `needs-triage` automatically.
 
 `Triaged`
-: The report is labelled `core`, `fx` or `packaging`, and asked for missing details if needed.
+: The report is labelled `core`, `fx` or `packaging`.
 
 `Reproduced`
 : The cause is confirmed. Component bugs are tracked in Core or FX and linked back here as `needs-upstream`.

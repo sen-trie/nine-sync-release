@@ -5,9 +5,12 @@ hide:
 
 # Effect Compatibility Gallery
 
-See how each effect looks in MMD, just after import into Blender, and after adjustments in Blender. Drag the divider or use the arrow keys to compare the images. Use the button in the corner to open a larger view.
+1. **Compare the effect across stages.**
+    - Compare the original MMD render with the initial Blender import, then compare the initial import with the adjusted Blender result.
+    - Drag the divider or use the arrow keys to check which details carry over and which may need tweaking.
 
-The gallery shows which details carry over and which may need tweaking.
+2. **Open a larger view.**
+    - Select the button in the corner of the comparison.
 
 ## Beamman's Thunder
 

@@ -1,3 +1,8 @@
+---
+hide:
+  - toc
+---
+
 # Contributors Wanted
 
 NineSync benefits from people who use it in real projects, and from developers and writers who want to improve it. You do not need to be a programmer to help.

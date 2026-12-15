@@ -121,6 +121,8 @@ Each pass contains one managed `NineSync Bake` node, the last node that changes 
 
 ## What is supported
 
+This table covers shader translation. For ready-made Blender groups for selected post-process effects, see [Compositor Assets](../compositor-assets.md).
+
 <!-- prettier-ignore -->
 | Area | Supported | Approximation or fallback | Not supported |
 |---|---|---|---|

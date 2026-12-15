@@ -36,7 +36,7 @@ The default mappings pair bones and controls with matching rest pivots. A custom
 
 `CONTROLS` is based on the bind table of MMD Tools Append (GPL-3.0-or-later), with added rows for hand IK and for the bases of IK chains. Each row pairs an MMD bone with a control and gives its group and mode (`ik`, `fk` or `any`). `transfer_pairs` selects the active rows and orders parents before children, with tweak controls last.
 
-`limb_modes` reads the switches on `upper_arm_parent.L/R` and `thigh_parent.L/R` when the remap runs; a value below 0.5 selects IK. The exceptions for leg IK are in [IK and FK](../index.md#ik-and-fk).
+`limb_modes` reads the switches on `upper_arm_parent.L/R` and `thigh_parent.L/R`. A value below 0.5 selects IK. When `limb_switches` finds animated IK/FK switches in the active action or enabled NLA strips, the bake carries both sets of controls for those limbs and samples the switch timing. The exceptions for leg IK are in [IK and FK](../index.md#ik-and-fk).
 
 One MMD bone can drive several controls. If two rows target the same control, the first wins and both rows are flagged. A bone that the PMM moves but that has no mapped control is reported as missing.
 

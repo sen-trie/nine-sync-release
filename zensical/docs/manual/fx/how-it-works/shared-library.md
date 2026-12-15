@@ -25,13 +25,39 @@ Shared groups are those that every effect needs in the same form. In the code th
 
 This list comes from what the code routes through the library; the groups actually present in a given `mme_core.blend` also depend on that file's version and on what you have imported.
 
-Groups for the HLSL functions of an effect you import (`fn …`) and for HLSL intrinsics (`in …`) are _added_ to your own
-copy of the library as you import effects. This is the **Grow Library Automatically** option: Beamman's Thunder's own
-helper functions, for example, are expensive to rebuild, so the library keeps them.
+The library can also contain groups for HLSL functions (`fn …`) and intrinsics (`in …`). The **Node Library** section in FX preferences shows how many groups in the current file are absent from the library.
+
+=== "Geometry Nodes"
+
+    <figure markdown="1">
+
+    ![Shared Geometry Nodes groups in the FX library](../../../assets/images/ui/fx-library-geometry.webp){ width=1140 height=845 loading=lazy }
+
+    <figcaption>Reuse camera and coordinate conversions across geometry passes.</figcaption>
+
+    </figure>
+
+=== "Shader Nodes"
+
+    <figure markdown="1">
+
+    ![Shared Shader Nodes groups in the FX library](../../../assets/images/ui/fx-library-shader.webp){ width=1080 height=915 loading=lazy }
+
+    <figcaption>Shared shader groups let materials reuse the same calculations.</figcaption>
+
+    </figure>
+
+=== "Compositor"
+
+    <figure markdown="1">
+
+    ![Shared Compositor groups in the FX library](../../../assets/images/ui/fx-library-compositor.webp){ width=1298 height=816 loading=lazy }
+
+    <figcaption>Add reusable effect groups to a compositor chain to process a render.</figcaption>
+
+    </figure>
 
 ### What is *not* in the library
-
-Several things that look like groups of the same kind belong to the pass or to you, and have their own storage and lifetime:
 
 <!-- prettier-ignore -->
 | Item | Owner and lifetime |
@@ -41,16 +67,13 @@ Several things that look like groups of the same kind belong to the pass or to y
 | The **Edit Particle Points** group | owner-keyed *stage* group (`mme_user_stage`), linked back into each rebuild, never deleted by cleanup, saved in the `.blend` |
 | The **instanced material** and the pass's pixel-shader group | per-pass materials, regenerated on build ([Shader Translation](shader-translation.md#the-instanced-material)) |
 
-None of these are written to `mme_core.blend`.
-
 ## How building uses the library
 
-During a sync or a batch of builds FX does not rewrite the library after every pass. New groups are collected and the user library is written **once** when the batch ends (`mme_library_batch_begin` and `_end`), including after a cancel, so ten new groups cost one write. Outside a batch a build saves straight away when **Grow Library Automatically** is on.
+FX looks up a shared group by key in the open file, then in the library. If neither contains it, FX builds the group in the open file. **Rebuild Standard** updates the standard library groups while keeping other groups already in the library.
 
 ## Keys and versions
 
-Each group is stored under a **key**, never just a name. The key identifies the group's _meaning_, so two files that
-both contain "inv_pow" know whether it is the same group:
+FX uses a **key** to look up each node group in the shared library. For an HLSL function like `inv_pow`, the key includes a hash of the function definition. If two effects use the same name for different definitions, FX keeps their groups separate.
 
 <!-- prettier-ignore -->
 | Key | Group kind |
@@ -59,8 +82,7 @@ both contain "inv_pow" know whether it is the same group:
 | `fn:<GN or SH>:<name>:<hash of the function>:v2` | an HLSL function, keyed by a hash of its definition |
 | `in:<GN or SH>:<intrinsic signature>:v2` | an HLSL intrinsic |
 
-The trailing **`:v2`** is `MME_CORE_VERSION`. Bumping it means "the groups changed shape, do not reuse old ones". The
-suffix is how FX compares libraries: **never by file timestamp**.
+The trailing **`:v2`** is `MME_CORE_VERSION`. Bumping it invalidates old groups.
 
 ## Where the file lives
 
@@ -68,7 +90,7 @@ suffix is how FX compares libraries: **never by file timestamp**.
 | File | Role |
 |---|---|
 | `data/mme_core.blend` inside the add-on | the **bundled** library. **Read-only input**: the add-on never writes it |
-| `mme_core.blend` in the add-on's user folder (`extension_path_user`, or Blender's datafiles folder `ninesync_fx` for a development install) | **your** library, the one FX reads and grows. Survives add-on updates |
+| `mme_core.blend` in the add-on's user folder (`extension_path_user`, or Blender's datafiles folder `ninesync_fx` for a development install) | **your** library, the one FX reads. Survives add-on updates |
 
 If the user folder cannot be created, the bundled file is used read-only and no new groups can be saved.
 
@@ -82,33 +104,25 @@ Once per session (and before the first library use), FX compares the bundled and
 |---|---|
 | Your library is missing or empty | **replace**: install the bundled one |
 | The bundled version is **newer** than yours | **replace** (your old file is kept as `mme_core.blend.bak`) |
-| Same version, the bundled one has groups you lack | **merge**: bundled groups win duplicates; groups only you have (for example grown from Beamman's Thunder) stay |
+| Same version, the bundled one has groups you lack | **merge**: bundled groups win duplicates; groups only you have (for example from Beamman's Thunder) stay |
 | Same version, nothing new | **keep** |
 | Your library is **newer** than the bundled one | **keep**, and read your file |
 
-This is what makes it safe to run an older and a newer FX against the same user folder: a newer library is never
-overwritten by an older add-on.
+You can use different versions of FX with the same user folder. Older versions leave a newer library in place.
 
 ### Handling errors
 
-- **Lock file.** Every change is done under `mme_core.blend.lock`. Two Blenders adding groups at once would otherwise lose
-  one swap. A lock left by a crash expires after **120 seconds**.
-- **Atomic swap.** The new library is written to a temporary file, validated (every key it promised exists at the expected
-  version, nested groups intact), and moved into place. The old file reaches `.bak` first, and only a library worth
-  keeping does, so a damaged file cannot replace a good backup.
+- **Lock file.** Every change is done under `mme_core.blend.lock`. A lock left by a crash expires after **120 seconds**.
+- **Replacing the library.** FX writes the new library to a temporary file and checks that every expected group key has the right version and that nested groups are intact. Before moving the new file into place, FX backs up the current library
+  to `.bak` if it’s valid. If it’s damaged, FX keeps the existing backup.
 - **Recovery.** If your library cannot be read, it is moved aside and the `.bak` is restored if it is good.
 - **Fallback.** If anything fails, FX leaves your file alone and uses the bundled copy until Blender restarts.
 
-**Backup and repair relate to the library file only.** The `.bak` is a copy of the previous *library*, made by the swap, and recovery restores from it. Neither touches caches, bakes or the groups in your `.blend`.
-
 ## What this means for your files
 
-- A `.blend` that uses an effect **contains the groups it uses** (they are appended). It does not depend on your
-  library afterwards, so you can send the file to someone else.
-- Editing a shared group in a `.blend` changes only that file's copy. **Save Shared Groups to Library** would write it
-  back into the library, which affects _later imports_, never files that already exist.
-- Deleting your `mme_core.blend` is safe: the next session installs the bundled one again. You lose only the groups you
-  had grown, which are rebuilt on the next import.
+- A `.blend` that uses an effect **appends the groups it uses**. It does not depend on your library afterwards, so you can send the file to someone else afterward.
+- Editing a shared group in a `.blend` changes only that file's copy.
+- If you delete `mme_core.blend` from the FX user folder, your saved Blender projects keep their node groups. The next time FX uses the library in a new session, it installs a fresh copy of the bundled groups. FX rebuilds any missing groups from imported effects as it needs them.
 
 ## Related pages
 

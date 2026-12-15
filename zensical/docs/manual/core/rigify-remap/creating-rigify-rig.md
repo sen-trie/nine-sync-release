@@ -15,9 +15,15 @@ Use **MMD Tools Append** to turn your MMD model into a Rigify rig, then select t
 4. With the metarig selected, open **Object Data Properties**, find **Rigify Buttons** and click **Generate Rig**. You can then hide or remove the metarig.
 5. Select both the MMD armature and the generated Rigify armature, then click **Integrate Armatures**. Choose an [integration mode](#choosing-an-integration-mode).
 6. In the sidebar's **Item** tab, check that **MMD Append Rigify** appears with **Bind**, eye, leg, toe and **IK-FK** controls.
-7. In NineSync, set the integrated armature as the **Target** for the corresponding PMM model. The **Rigify Remap** panel appears.
+7. In [Import Project](../pmm-sync/index.md#using-pmm-sync), select the model, choose **Use Existing Rig** and pick the integrated rig. After import, open **Rigify Remap**.
 
-<!-- SCREENSHOT: MMD Tools Append Rigify panel -->
+<figure markdown="1">
+
+![Integrated armature and MMD Append Rigify controls in the Item tab](../../../assets/images/examples/rigify-mmd-tools-append.webp){ loading=lazy }
+
+<figcaption>Use the integrated rig controls to adjust eye tracking and switch between IK and FK.</figcaption>
+
+</figure>
 
 ## Choosing an integration mode
 

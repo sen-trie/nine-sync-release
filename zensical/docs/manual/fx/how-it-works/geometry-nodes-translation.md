@@ -53,7 +53,13 @@ float f(float a)
 
 becomes the group **MME fn f**, shown here as FX generated it (only the nodes were moved closer together):
 
+<figure markdown="1">
+
 ![The group MME fn f in the Geometry Node Editor](../../../assets/images/fx/branch-switch.png)
+
+<figcaption>The Switch node selects the return value for each branch.</figcaption>
+
+</figure>
 
 The Math node labelled `if (a > 0.5)` is the condition, and each `return` is a frame. The Subtract node forms `1 - condition`, the mask of the cases that have not returned yet, so the **Switch** outputs `a + 10` where the first return did not happen and `a * 2` where it did.
 

@@ -1,3 +1,8 @@
+---
+hide:
+  - toc
+---
+
 # Translation Glossary
 
 Shared terms for everyone translating NineSync: the Blender interface of Core, FX and the combined extension, this documentation, and the README files. One glossary covers all three, so a term reads the same everywhere. How the catalogs work is in the [Developer Guide](https://github.com/sen-trie/nine-sync-release/blob/main/DEVELOPER_GUIDE.md#translations).

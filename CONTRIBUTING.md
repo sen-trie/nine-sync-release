@@ -1,6 +1,8 @@
 # Contributing to NineSync
 
-Thank you for helping. The full guide is [Contributors Wanted](https://ninesync-docs.sentrie.workers.dev/contributors/) in the documentation (source: `zensical/docs/contributors.md`) - this file is the short version. Developers: see the [Developer Guide](DEVELOPER_GUIDE.md).
+Thank you for helping.
+
+The full guide is [Contributors Wanted](https://ninesync-docs.sentrie.workers.dev/contributors/), this file is the short version. Developers: see the [Developer Guide](DEVELOPER_GUIDE.md).
 
 - **Report problems** in this repository's issue tracker.
 - **Change addon code** in the repository that owns it: [nine-sync-core](https://github.com/sen-trie/nine-sync-core) or [nine-sync-fx](https://github.com/sen-trie/nine-sync-fx)

@@ -64,7 +64,7 @@ The marker is one of two pieces of shared state in API 1. The other is Core's pu
 
 ## What FX does with it
 
-FX's `post_sync` callback calls `sync_accessories`. For each accessory it chooses an effect file by the rules in [Which `.fx` file is used](../../../fx/import.md#which-fx-file-is-used).
+FX's `post_sync` callback calls `sync_accessories`. For each accessory it chooses an effect file by the rules in [Which effect is used?](../accessories-and-effects.md#which-effect-is-used).
 
 Matching an accessory to its `.emm` slot needs care, because MME numbers accessories in *draw order*, not by their index in the PMM. FX therefore matches by path. An absolute path must equal the file's path; a relative one, which MME writes for files inside the MMD folder, must match as a whole-component suffix. The MMD folder itself is recorded nowhere, so FX infers it from the files that both the PMM and the `.emm` list. Several copies of one file are paired in (draw order, index) order, and a file name that only one slot and one accessory have is the last resort. A plain accessory with no effect keeps its plain mesh.
 

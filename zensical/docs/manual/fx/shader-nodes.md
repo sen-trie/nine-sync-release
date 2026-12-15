@@ -2,7 +2,13 @@
 
 The **pixel shader** of an MME effect decides the colour and transparency of each pixel. FX turns it into **Shader Nodes**, so the effect renders with Blender's own materials. Each effect pass gets its own material.
 
-<!-- SCREENSHOT: Selected Effect panel and an effect material -->
+<figure markdown="1">
+
+![Generated shader graph connecting the effect inputs to the material output](../../assets/images/ui/fx-shader-nodes.webp){ width=1310 height=418 loading=lazy }
+
+<figcaption>The generated shader controls the colour and transparency of each pixel.</figcaption>
+
+</figure>
 
 ### Tr and Si
 
@@ -13,6 +19,14 @@ Effects read the accessory's **Tr** and **Si** through drivers. `Si` is multipli
 Every plain `float`, `int` or `bool` value (and small vector such as a colour) that the `.fx` declares with an initial
 value or a UI annotation becomes an editable property on the root, named `mmeP_<ParameterName>`. They are listed in
 **Effect Parameters**:
+
+<figure markdown="1">
+
+![Thunder colour and particle controls with wrench icons beside geometry parameters](../../assets/images/ui/fx-effect-parameters.webp){ width=437 height=321 loading=lazy }
+
+<figcaption>A wrench marks parameters that require a geometry rebuild after editing.</figcaption>
+
+</figure>
 
 <!-- prettier-ignore -->
 | Icon | Meaning |
@@ -25,6 +39,14 @@ value or a UI annotation becomes an editable property on the root, named `mmeP_<
 
 Effects often read other things in the MMD scene with `CONTROLOBJECT`: a controller model's morph, a bone, another
 accessory. **Linked Objects** lists each one and what it was matched to:
+
+<figure markdown="1">
+
+![Linked Objects showing controller morphs matched to live shape keys](../../assets/images/ui/fx-linked-objects.webp){ width=564 height=365 loading=lazy }
+
+<figcaption>Link controller morphs to shape keys so the effect responds to their animation.</figcaption>
+
+</figure>
 
 | Shown as         | Meaning                                         |
 | ---------------- | ----------------------------------------------- |
@@ -40,8 +62,16 @@ with the accessory. A control that reads another object also gets a _use_ switch
 
 ### Pass Material
 
-In **Effect Details > Selected Pass**, **Pass Material** edits the last two nodes of the generated material on their own
+In **Selected Effect > Pass Details**, **Pass Material** edits the last two nodes of the generated material on their own
 sockets:
+
+<figure markdown="1">
+
+![Pass Material with Gamma and Emission controls for MainThunder](../../assets/images/ui/fx-pass-material.webp){ width=437 height=182 loading=lazy }
+
+<figcaption>Adjust Gamma to change the colour response and Emission to control brightness.</figcaption>
+
+</figure>
 
 | Control                  | Node it edits                                | Origin                                                                  |
 | ------------------------ | -------------------------------------------- | ----------------------------------------------------------------------- |
@@ -55,9 +85,8 @@ When a pass has several materials, each is listed under its own name, so the val
 
 - **EEVEE is the recommended render engine for most users.** Effect materials use blended transparency (additive and multiply modes included).
 - **Cycles can work**, but some effects do not display properly since they heavily rely on many alpha planes. Several stacked transparent layers can
-  render black until you raise **Transparent** bounces in the render settings. Though, one advantage of Cycles is that _Produce Diffuse Rays_ lets an effect pass light surrounding objects (which is impossible for blended effects in EEVEE)
-- When a scene has effects, FX turns on **Lock Interface** in the render settings so effects can update safely while a
-  render is running.
+  render black until you raise **Transparent** bounces in the render settings.
+    - Though, one advantage of  Cycles is that _Produce Diffuse Rays_ lets an   effect pass light surrounding objects (which is impossible for blended effects in EEVEE).
 
 ## Textures
 

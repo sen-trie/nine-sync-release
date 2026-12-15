@@ -4,6 +4,8 @@
 
 NineSync brings MikuMikuDance (MMD) projects into Blender. Import and sync PMM projects, including model animations, morphs, cameras, lighting, audio, accessories and certain MME effects.
 
+[![Watch the NineSync trailer on YouTube](https://img.youtube.com/vi/LmRH-bsRmpg/hqdefault.jpg)](https://www.youtube.com/embed/LmRH-bsRmpg)
+
 See the [NineSync documentation](https://ninesync-docs.sentrie.workers.dev/) for installation, guides and troubleshooting.
 
 ## Project Scope
@@ -37,6 +39,20 @@ Install the combined extension **or** the two standalone add-ons, not both at on
 4. Click **Sync Now** to import or update the project.
 
 You can also import `.x` accessories directly with **File > Import > MMD Accessory (.x)**.
+
+## MME effect support
+
+| MME effect category | NineSync FX support | Effect examples |
+|---|---|---|
+| Accessory geometry and particles | ✅ **Direct conversion** for supported `.x` + `.fx` effects, including sprite and mesh particles. | Beamman's Thunder lv2, Nuke2 |
+| Model and material shaders | ✅ **Direct conversion** for supported `.fx` shaders, as editable materials on existing meshes. ToonDX converts partially. | ToonDX |
+| Mesh deformation | ✅ **Direct conversion** for supported vertex effects, as Geometry Nodes modifiers on existing meshes. | FunyaFunya |
+| Full-screen post-processing | 🟡 **Compositor groups** for selected effects. | AutoLuminous Basic, AutoLuminous Full, Diffusion, HgDOF, ToneMap v2 |
+| Shadows and outlines | 🟡 **Compositor groups** for selected screen-space effects. FX skips dedicated MME shadow, depth and edge passes. | HgSSAO, o_PixelEdgeBlur |
+| Off-screen scene capture | ❌ **Unsupported** for passes that need MME scene captures, including WorkingFloor's reflection. | WorkingFloor |
+| GPU simulations | ❌ **Unsupported** for passes that depend on persistent MME simulation buffers. | fluid2D, ParticleEX2 |
+| Full rendering pipelines | ❌ **Unsupported** for complete MME renderers. | Ray-MMD, sdPBR |
+
 
 ## Contributing
 

@@ -1,10 +1,10 @@
 # Culling and Geometry Optimization
 
-Many MME accessories are built far larger than what they ever show. Beamman's Thunder lv2 has meshes of 20,000 to 30,000 faces per pass, copied 28 or 64 times, to draw a few bolts of lightning. Building all of it would produce tens of millions of vertices.
+MME can draw the same source mesh many times and use a GPU vertex shader to deform each copy. A direct translation to Geometry Nodes would keep every source face in every copy. When each copy needs its own deformation, Blender may have to expand the instances into separate vertices and faces and carry their attributes through the node graph. Offscreen and transparent faces would still use memory and take time to process during playback.
 
-In MMD, MME can reuse the same source mesh for each draw and run the vertex shader on the GPU. FX translates that shader into Blender's Geometry Nodes. When the shader deforms each copy differently, FX may have to expand the copies into actual mesh geometry. That means storing and processing separate vertices, faces and attributes for each copy, even for faces that end up offscreen or transparent.
+Beamman's Thunder lv2 shows how quickly that cost adds up. Its particle pass starts with a 30,000-face mesh. With 64 copies, Blender could have to process 1.92 million faces for that pass alone, even though the effect only shows a few bolts of lightning.
 
-So before FX builds any node, it probes each pass and removes the geometry that is never needed in the states it samples. This page explains how that is decided, what it costs, and when the result can be trusted.
+To reduce that cost, FX samples eligible passes before building their node graphs. It uses those samples to identify geometry it can remove while keeping the faces that contribute to the effect in the sampled states.
 
 ## The stages
 
@@ -110,7 +110,7 @@ A pass that is empty at _every_ state is removed entirely and remembered, so a l
 <!-- prettier-ignore -->
 | Setting | Effect on culling |
 |---|---|
-| **Effect Density** | Scales the loop count, so fewer loop copies are analysed and built. It *does* change what you see (fewer copies). See [Geometry Nodes Setup](../geometry-nodes/index.md#settings) |
+| **Effect Density** | Scales the loop count, so fewer loop copies are analysed and built. It *does* change what you see (fewer copies). See [FX Settings](../geometry-nodes/index.md#fx-settings) |
 | **Build Memory** | Low / Balanced / High (`MME_MEMORY_BUDGETS` in `common/constants.py`). It bounds the vertices per shader batch, the scoring block, whether large strip buffers are file-backed, and the in-memory strip sample cache. **Every budget gives the same result**; only speed and peak RAM differ. |
 
 <!-- prettier-ignore -->

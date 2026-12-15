@@ -1,15 +1,24 @@
+---
+hide:
+  - toc
+---
+
 # FX Import
 
-**FX Importer** brings MMD accessories (`.x`) into Blender and turns the MME effects (`.fx`) attached to them into Blender data.
+**FX Importer** brings MMD accessories (`.x`) into Blender, converts supported MME effects (`.fx`) for accessories and existing meshes, and provides bundled compositor groups.
 
-## What you get
+## MME effect support
 
-| NineSync can read                                                    | NineSync builds in Blender                                                              |
-| -------------------------------------------------------------------- | --------------------------------------------------------------------------------------- |
-| a `.x` accessory                                                     | a mesh with its materials, parented and keyed from the PMM when it came from one        |
-| the `.fx` MME effect beside it (or the one the PMM's `.emm` assigns) | one **pass object** per effect pass, each with a Geometry Nodes modifier and a material |
-| effect parameters in the `.fx` (`float Speed = 1;`)                  | custom properties on the accessory's root object that you can edit and key              |
-| controllers the effect reads (`CONTROLOBJECT`)                       | links to your objects, bones and morphs                                                 |
+| MME effect category | NineSync FX support | Effect examples |
+|---|---|---|
+| Accessory geometry and particles | ✅ **Direct conversion.** [Import the `.x` accessory](import.md#import-fx-directly) with its `.fx` file. FX converts supported geometry passes into Geometry Nodes and materials. | Beamman's Thunder lv2, Nuke2 |
+| Model and material shaders | ✅ **Direct conversion.** [Apply a supported `.fx` to an existing mesh](import.md#apply-an-effect-to-an-existing-mesh) to convert the pixel shader into an editable Blender material.| ToonDX |
+| Mesh deformation | ✅ **Direct conversion.** The same mesh workflow converts supported vertex effects into Geometry Nodes modifiers.| FunyaFunya |
+| Full-screen post-processing | 🟡 **Compositor only.** Selected screen-space effects are available as prebuilt compositor groups. Direct conversion is not supported. Connect Blender images or render passes to a group from the [bundled library](compositor-assets.md). | AutoLuminous, Diffusion, HgDOF, ToneMap v2 |
+| Shadows and outlines | 🟡 **Compositor only.** Selected screen-space shadows and outlines are available as prebuilt compositor groups. FX skips dedicated `shadow`, `zplot` and `edge` passes during direct conversion. | HgSSAO, o_PixelEdgeBlur |
+| Off-screen scene capture | ❌ **Unsupported.** FX skips passes that need a capture produced by MME, including WorkingFloor's reflection. | WorkingFloor |
+| GPU simulations | ❌ **Unsupported.** FX skips passes that depend on persistent MME simulation buffers. | fluid2D, ParticleEX2 |
+| Full rendering pipelines | ❌ **Unsupported.** Complete MME renderers coordinate multiple passes and buffers across the scene. | Ray-MMD, sdPBR |
 
 ## Recommended to learn in this order
 
@@ -17,7 +26,7 @@
 
 - **1. [Getting Started](import.md)**
 
-    Import an accessory, see which `.fx` file is used.
+    Import an accessory or apply an effect to a mesh you already have.
 
 - **2. [Geometry Nodes Setup](geometry-nodes/index.md)**
 
@@ -27,7 +36,11 @@
 
     The appearance of a selected effect: parameters, linked objects, opacity, the pass material.
 
-- **4. [How FX Works](how-it-works/index.md)**
+- **4. [Compositor Assets](compositor-assets.md)**
+
+    Add selected MME effects in Blender's compositor, including AutoLuminous.
+
+- **5. [How FX Works](how-it-works/index.md)**
 
     The pipeline from `.x`/`.fx` to nodes. Read if you want a deeper understanding of how the node generation works.
 
@@ -35,7 +48,7 @@
 
 ## Limitations
 
-- **Full-screen and post-process passes** (blur, depth of field, bloom on the whole image) are out of scope and are skipped.
+- Direct accessory conversion skips MME full-screen passes that depend on MMD's renderer. Use the [bundled compositor groups](compositor-assets.md) for selected post-process effects.
 - MME effects of binary `.x` files cannot be processed.
 - **Not every vertex or pixel shader can be translated.** In that instance, FX uses a fallback; see [Geometry Nodes translation](how-it-works/geometry-nodes-translation.md#when-an-operation-cannot-be-translated)
   and [Shader translation](how-it-works/shader-translation.md#unsupported-operations-and-approximations).
