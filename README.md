@@ -55,10 +55,12 @@ You can also import `.x` accessories directly with **File > Import > MMD Accesso
 
 ## MME effect support
 
-| MME effect category | NineSync FX support | Effect examples |
+We haven't tested every MME effect, so this table is a general guide. Some effects may only partially convert or fail to convert, even in supported categories.
+
+| Effect category | NineSync FX support | Effect examples |
 |---|---|---|
 | Accessory geometry and particles | ✅ **Direct conversion** for supported `.x` + `.fx` effects, including sprite and mesh particles. | Beamman's Thunder lv2, Nuke2, Hit, Falling Stars |
-| Model and material shaders | ✅ **Direct conversion** for supported `.fx` shaders, as editable materials on existing meshes. All three examples convert partially. | ToonDX, PowerShader, AdultShader, SeriousShader, G_Shader, T_ToonShader |
+| Model and material shaders | ✅ **Direct conversion** for supported `.fx` shaders, as editable materials on existing meshes. All three examples convert partially. | ToonDX, PowerShader, AdultShader, SeriousShader |
 | Mesh deformation | ✅ **Direct conversion** for supported vertex effects, as Geometry Nodes modifiers on existing meshes.| FunyaFunya, MobClone, Clone Scatter |
 | Full-screen post-processing | 🟡 **Compositor groups** for selected effects. | AutoLuminous Basic, AutoLuminous Full, Diffusion, HgDOF, ToneMap v2 |
 | Shadows and outlines | 🟡 **Compositor groups** for selected screen-space effects. FX skips dedicated MME shadow, depth and edge passes. | HgSSAO, o_PixelEdgeBlur, o_SSAO |

@@ -9,16 +9,19 @@ hide:
 
 ## MME effect support
 
+!!! warning "Support varies by effect"
+    We haven't tested every MME effect, so this table is a general guide. Some effects may only partially convert or fail to convert, even in supported categories.
+
 | MME effect category | NineSync FX support | Effect examples |
 |---|---|---|
-| Accessory geometry and particles | ✅ **Direct conversion.** [Import the `.x` accessory](import.md#import-fx-directly) with its `.fx` file. FX converts supported geometry passes into Geometry Nodes and materials. | Beamman's Thunder lv2, Nuke2, Hit |
-| Model and material shaders | ✅ **Direct conversion.** [Apply a supported `.fx` to an existing mesh](import.md#apply-an-effect-to-an-existing-mesh) to convert the pixel shader into an editable Blender material. All three examples convert partially. | ToonDX, Half Lambert, Phong |
-| Mesh deformation | ✅ **Direct conversion.** The same mesh workflow converts supported vertex effects into Geometry Nodes modifiers. FunyaFunya converts partially. | FunyaFunya, animated vertex waves, morph-controlled displacement |
-| Full-screen post-processing | 🟡 **Compositor only.** Selected screen-space effects are available as prebuilt compositor groups. Direct conversion is not supported. Connect Blender images or render passes to a group from the [bundled library](compositor-assets.md). | AutoLuminous, Diffusion, HgDOF, ToneMap v2 |
-| Shadows and outlines | 🟡 **Compositor only.** Selected screen-space shadows and outlines are available as prebuilt compositor groups. FX skips dedicated `shadow`, `zplot` and `edge` passes during direct conversion. | HgSSAO, o_PixelEdgeBlur, o_SSAO |
-| Off-screen scene capture | ❌ **Unsupported.** FX skips passes that need a capture produced by MME, including WorkingFloor's reflection. | WorkingFloor, MirrorWater, MaskMirror |
-| GPU simulations | 🟡 **Partial support** for selected particle-buffer effects through Geometry Nodes. Persistent MME simulation buffers remain unsupported. | KiraKira Snow, KiraKira Heart |
-| Full rendering pipelines | ❌ **Unsupported.** Complete MME renderers coordinate multiple passes and buffers across the scene. | Ray-MMD, sdPBR, ikPolishShader |
+| Accessory geometry and particles | ✅ **Direct conversion** for supported `.x` + `.fx` effects, including sprite and mesh particles. | Beamman's Thunder lv2, Nuke2, Hit, Falling Stars |
+| Model and material shaders | ✅ **Direct conversion** for supported `.fx` shaders, as editable materials on existing meshes. All three examples convert partially. | ToonDX, PowerShader, AdultShader, SeriousShader |
+| Mesh deformation | ✅ **Direct conversion** for supported vertex effects, as Geometry Nodes modifiers on existing meshes.| FunyaFunya, MobClone, Clone Scatter |
+| Full-screen post-processing | 🟡 **Compositor groups** for selected effects. | AutoLuminous Basic, AutoLuminous Full, Diffusion, HgDOF, ToneMap v2 |
+| Shadows and outlines | 🟡 **Compositor groups** for selected screen-space effects. FX skips dedicated MME shadow, depth and edge passes. | HgSSAO, o_PixelEdgeBlur, o_SSAO |
+| GPU simulations | 🟡 **Limited support** for selected particle-buffer effects through Geometry Nodes. Persistent MME simulation buffers are unsupported. | KiraKira Snow, KiraKira Heart |
+| Off-screen scene capture | ❌ **Unsupported** for passes that need MME scene captures, including WorkingFloor's reflection. | WorkingFloor, MirrorWater, MaskMirror |
+| Full rendering pipelines | ❌ **Unsupported** for complete MME renderers. | Ray-MMD, sdPBR, ikPolishShader |
 
 ## Recommended to learn in this order
 
