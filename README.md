@@ -2,9 +2,22 @@
   <img src="zensical/docs/assets/logo.png" alt="NineSync" width="420">
 </p>
 
+<p align="center">
+  <a href="https://www.blender.org/download/"><img src="https://img.shields.io/badge/Blender-5.3%2B-E87D0D" alt="Blender 5.3+"></a>
+  <a href="LICENSE"><img src="https://img.shields.io/badge/license-GPL--3.0--or--later-orange" alt="License GPL-3.0-or-later"></a>
+  <a href="https://github.com/sen-trie/nine-sync-release/releases/latest"><img src="https://img.shields.io/github/v/release/sen-trie/nine-sync-release?label=release&amp;color=blue" alt="Latest release"></a>
+</p>
+
 NineSync brings MikuMikuDance (MMD) projects into Blender. Import and sync PMM projects, including model animations, morphs, cameras, lighting, audio, accessories and certain MME effects.
 
-[![Watch the NineSync trailer on YouTube](https://img.youtube.com/vi/LmRH-bsRmpg/hqdefault.jpg)](https://www.youtube.com/embed/LmRH-bsRmpg)
+## Trailer
+
+<p align="center">
+  <a href="https://youtu.be/go1Obd7WTJU">
+    <img src=".github/ninesync-trailer.webp" width="640" alt="Watch the NineSync trailer on YouTube">
+  </a><br>
+  <em>NineSync Overview</em>
+</p>
 
 See the [NineSync documentation](https://ninesync-docs.sentrie.workers.dev/) for installation, guides and troubleshooting.
 
@@ -44,14 +57,14 @@ You can also import `.x` accessories directly with **File > Import > MMD Accesso
 
 | MME effect category | NineSync FX support | Effect examples |
 |---|---|---|
-| Accessory geometry and particles | ✅ **Direct conversion** for supported `.x` + `.fx` effects, including sprite and mesh particles. | Beamman's Thunder lv2, Nuke2 |
-| Model and material shaders | ✅ **Direct conversion** for supported `.fx` shaders, as editable materials on existing meshes. ToonDX converts partially. | ToonDX |
-| Mesh deformation | ✅ **Direct conversion** for supported vertex effects, as Geometry Nodes modifiers on existing meshes. | FunyaFunya |
+| Accessory geometry and particles | ✅ **Direct conversion** for supported `.x` + `.fx` effects, including sprite and mesh particles. | Beamman's Thunder lv2, Nuke2, Hit, Falling Stars |
+| Model and material shaders | ✅ **Direct conversion** for supported `.fx` shaders, as editable materials on existing meshes. All three examples convert partially. | ToonDX, PowerShader, AdultShader, SeriousShader, G_Shader, T_ToonShader |
+| Mesh deformation | ✅ **Direct conversion** for supported vertex effects, as Geometry Nodes modifiers on existing meshes.| FunyaFunya, MobClone, Clone Scatter |
 | Full-screen post-processing | 🟡 **Compositor groups** for selected effects. | AutoLuminous Basic, AutoLuminous Full, Diffusion, HgDOF, ToneMap v2 |
-| Shadows and outlines | 🟡 **Compositor groups** for selected screen-space effects. FX skips dedicated MME shadow, depth and edge passes. | HgSSAO, o_PixelEdgeBlur |
-| Off-screen scene capture | ❌ **Unsupported** for passes that need MME scene captures, including WorkingFloor's reflection. | WorkingFloor |
-| GPU simulations | ❌ **Unsupported** for passes that depend on persistent MME simulation buffers. | fluid2D, ParticleEX2 |
-| Full rendering pipelines | ❌ **Unsupported** for complete MME renderers. | Ray-MMD, sdPBR |
+| Shadows and outlines | 🟡 **Compositor groups** for selected screen-space effects. FX skips dedicated MME shadow, depth and edge passes. | HgSSAO, o_PixelEdgeBlur, o_SSAO |
+| GPU simulations | 🟡 **Limited support** for selected particle-buffer effects through Geometry Nodes. Persistent MME simulation buffers are unsupported. | KiraKira Snow, KiraKira Heart |
+| Off-screen scene capture | ❌ **Unsupported** for passes that need MME scene captures, including WorkingFloor's reflection. | WorkingFloor, MirrorWater, MaskMirror |
+| Full rendering pipelines | ❌ **Unsupported** for complete MME renderers. | Ray-MMD, sdPBR, ikPolishShader |
 
 
 ## Contributing

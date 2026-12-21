@@ -10,7 +10,7 @@ hide:
 NineSync helps MMD and Blender animators work across both applications. Bring animation and scene data from MMD into Blender with **PMM Bridge (Core)**, and import supported accessories and MME effects with **FX Importer (FX)**.
 
 <iframe
-  src="https://www.youtube-nocookie.com/embed/LmRH-bsRmpg"
+  src="https://www.youtube-nocookie.com/embed/go1Obd7WTJU"
   title="NineSync trailer"
   width="560"
   height="315"

@@ -9,7 +9,7 @@
 # registrations before it registers anything and refuses to start (fail closed); it never disables
 # or changes another add-on.
 
-BUNDLE_VERSION = (0, 3, 0)
+BUNDLE_VERSION = (0, 4, 0)
 
 # This package registers the one AddonPreferences class (Core's and FX's settings together, see preferences.py);
 # the components see this marker on their parent package and register none of their own.
